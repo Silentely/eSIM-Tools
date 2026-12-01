@@ -5,21 +5,14 @@
 
 ---
 
-## 1. 基础检索（交叉验证策略）
+## 1. 基础检索
 
 ### 核心原则
 - **禁止基于假设（Assumption）回答**，所有结论必须有代码依据
-- **交叉检索强制执行**：必须同时调用 `mcp__ace-tool__search_context` + `mcp__fast-context__fast_context_search`，对比结果取交集
-
-### 工具调用顺序
-1. **先用 `mcp__ace-tool__search_context`** — 语义代码搜索，自然语言查询
-2. **再用 `mcp__fast-context__fast_context_search`** — 补充检索，返回文件+行号+grep关键词
-3. **对比两个工具的结果** — 取交集作为可靠上下文
-4. **若结果不一致** — 增加检索深度（max_turns）或调整查询词重新检索
 
 ### 使用场景优先级
 
-**必须用 fast_context_search 的场景**：
+**必须用 `mcp__fast-context__fast_context_search` 的场景**：
 - 探索性搜索（不确定代码所在文件或目录）
 - 用自然语言描述要找的逻辑（如"XX部署流程"、"XX事件处理"）
 - 理解业务逻辑和调用链路
@@ -35,18 +28,16 @@
 | 已知文件路径，查看内容 | Read | 直接读取文件内容 |
 | 按文件名模式查找 | Glob | 模式匹配文件名 |
 | 编辑已有文件 | Edit | 局部修改 |
-| 提示词增强 | `mcp__ace-tool__enhance_prompt` | 优化任务描述以获得更精准结果 |
 
 ### 参数调优指南
 - `tree_depth=1, max_turns=1` — 快速粗查，适合小项目或初步定位
 - `tree_depth=3, max_turns=3`（默认）— 平衡精度与速度，适合大多数场景
 - `max_turns=5` — 深度搜索，适合复杂调用链追踪
-- `project_path` — 指定搜索的项目根目录，默认为当前工作目录
+- `project_path` — 指定搜索的项目根目录，传入项目根目录的绝对路径
 
 ### 完整性检查
 - 必须获取相关类、函数、变量的**完整定义与签名**
 - 若上下文不足，增加 `max_turns` 参数进行递归检索直至信息完整
-- 若两个工具结果不一致，需增加检索深度或调整查询词重新检索
 
 ### 需求对齐
 - 若检索后需求仍有模糊空间，必须向用户输出引导性问题列表
@@ -360,11 +351,7 @@ pnpm run test:coverage    # 生成覆盖率报告
 
 ## AI 使用指引
 
-1. **上下文检索优先级**: 开始任务或修改代码前，必须同时使用以下两个工具进行交叉检索：
-   - `mcp__ace-tool__search_context` — 语义代码搜索
-   - `mcp__fast-context__fast_context_search` — 代码上下文搜索
-   - 两个工具必须都调用，对比结果取交集作为可靠上下文
-   - 若结果不一致，需增加检索深度或调整查询词重新检索
+1. **上下文检索优先级**：开始任务或修改代码前，优先使用 `mcp__fast-context__fast_context_search` 进行代码上下文搜索。
 2. **Giffgaff OAuth 的 `GIFFGAFF_REDIRECT_URI` 只影响服务端 token exchange**: 前端授权跳转仍由 `src/giffgaff/js/modules/api-config.js` 中的 `oauthConfig.redirectUri` 控制，Netlify 环境变量不会自动改写前端授权 URL
 4. **修改 Functions 时**: 必须通过 `withAuth` 中间件包装 handler
 5. **修改前端模块时**: 使用相对路径导入模块
