@@ -18,102 +18,44 @@
   <img src="src/assets/og-image.png" alt="eSIM Tools - Giffgaff & Simyo eSIM 在线管理工具" width="600">
 </p>
 
-## 📱 这是什么？
+## 📱 What is this?
 
-**eSIM Tools** 是一个免费的在线工具，帮助 **已有 Giffgaff 或 Simyo 号码的用户**：
+**eSIM Tools** is a free online tool designed to help **existing Giffgaff or Simyo users** with the following:
 
-- 🔄 将物理 SIM 卡转换为 eSIM（无需换卡）
-- 📲 更换设备时快速转移 eSIM
-- 📷 生成 eSIM 二维码，扫码即可激活
+- 🔄 Converting a physical SIM card to an eSIM (no need for a new SIM card)
+- 📲 Quickly transferring an eSIM when switching devices
+- 📷 Generating an eSIM QR code for instant activation via scanning
 
-> 💡 **1-2 分钟即可完成**，无需联系客服，全程自动化
+> 💡 **Takes only 1–2 minutes**—fully automated, no need to contact customer support.
 
-> ⚠️ **适用范围说明**：本工具仅支持已有 Giffgaff 或 Simyo 号码的用户进行 eSIM 设备更换或物理 SIM 转 eSIM，不支持新用户直接申请号码。如需新开卡获取 eSIM，Giffgaff 用户可通过第三方修改版 APK/模块获取 eSIM 二维码后直接扫码激活，Simyo 用户请通过官方 APP 操作。
-
----
-
-## 🎁 新用户优惠
-
-如果你还没有号码，可以通过以下链接注册并获得话费赠送：
-
-- **🇳🇱 Simyo 用户**: 新开卡享受 [额外 5 欧元话费赠送](https://vriendendeal.simyo.nl/prepaid/AZzwPzb)
-- **🇬🇧 Giffgaff 用户**: 新开卡享受 [额外 5 英镑话费赠送](https://www.giffgaff.com/orders/affiliate/mowal44_1653194386268)
+> ⚠️ **Scope of Use**: This tool is exclusively for existing Giffgaff or Simyo users looking to switch devices or convert a physical SIM to an eSIM. It does not support new user registrations. If you are a new user, Giffgaff customers can obtain an eSIM QR code using a third-party modified APK/module, while Simyo customers should use the official app.
 
 ---
 
-## ✨ 适合谁用？
+## 🎁 Offers for New Users
 
-### 🇬🇧 Giffgaff 用户
+If you don’t have a number yet, you can sign up via the links below to receive bonus credit:
 
-- ✅ 已有 Giffgaff 号码（英国运营商）
-- ✅ 想把物理 SIM 卡换成 eSIM
-- ✅ 换新手机需要重新激活 eSIM
-- ❌ 新用户申请号码（需先通过官方或第三方获取号码）
-
-### 🇳🇱 Simyo 用户
-
-- ✅ 已有 Simyo 号码（荷兰运营商，06 开头）
-- ✅ 需要更换设备或转换为 eSIM
-- ❌ 新用户申请号码（需先通过官方 APP 注册）
+- **🇳🇱 Simyo Users**: Get an **extra €5 in credit** when you sign up [here](https://vriendendeal.simyo.nl/prepaid/AZzwPzb).
+- **🇬🇧 Giffgaff Users**: Get an **extra £5 in credit** when you sign up [here](https://www.giffgaff.com/orders/affiliate/mowal44_1653194386268).
 
 ---
 
-## 🚀 快速开始
+## ✨ Who is this for?
 
-### 在线使用（推荐）
+### 🇬🇧 Giffgaff Users
 
-**👉 访问：[https://esim.cosr.eu.org](https://esim.cosr.eu.org)**
+- ✅ Already have a Giffgaff number (UK carrier)
+- ✅ Want to switch from a physical SIM to an eSIM
+- ✅ Need to reactivate an eSIM after getting a new phone
+- ❌ New users looking to get a number (must first obtain one via official or third-party channels)
 
-- ✅ 无需安装，打开即用
-- ✅ 支持所有功能，定期更新
-- ✅ 支持离线使用，数据本地处理
+### 🇳🇱 Simyo Users
 
-### 使用流程
+- ✅ Already have a Simyo number (Dutch carrier, starting with '06')
+- ✅ Need to switch devices or convert to an eSIM
+- ❌ New users looking to get a number (must first register via the official app)
 
-#### 🇬🇧 Giffgaff（推荐：短信验证码激活）
-
-1. **登录账户** - 选择安全登录方式
-2. **邮件/短信验证** - 输入收到的验证码
-3. **短信验证码激活** - 输入 6 位短信验证码
-4. **获取二维码** - 自动生成，扫码即可激活
-
-> 📖 **图文教程**：[Giffgaff 使用教程](./docs/User_Guide.md)（含视频演示）
-
-#### 🇳🇱 Simyo
-
-1. **账户登录** - 输入手机号（06 开头）和密码
-2. **选择服务** - 设备更换或获取现有 eSIM
-3. **验证码确认** - 输入短信验证码
-4. **扫码安装** - 使用生成的二维码在新设备上安装
-
----
-
-## 🖼️ 界面预览
-
-### 主页
-
-![主页-功能总览](./src/assets/images/home-preview.jpg)
-
-### Giffgaff eSIM 工具
-
-![Giffgaff-工具界面](./src/assets/images/giffgaff-preview.jpg)
-
-### Simyo eSIM 工具
-
-![Simyo-工具界面](./src/assets/images/simyo-preview.jpg)
-
----
-
-## ❓ 常见问题
-
-> 📌 更多用户反馈与排查方案，详见 [GitHub FAQ Issue #88](https://github.com/Silentely/eSIM-Tools/issues/88)（使用前建议先查阅）
-
-### Giffgaff 相关
-
-<details>
-<summary><strong>Q: 推荐使用哪种激活方式？</strong></summary>
-
-**A**: 推荐"短信验证码激活"，全自动流程，只需输入短信验证码即可完成所有步骤。
 </details>
 
 <details>
