@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+vendor/
+.venv/
+venv/
+
+# Build outputs
+dist/
+build/
+target/
+out/
+.next/
+
+# Retrieval indexes
+.bce-tool/
+.ace-tool/
+
+# Caches
+.cache/
+__pycache__/
+.pytest_cache/
+
+# Sensitive files
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+credentials.json
+secrets.json
+
+# Runtime data
+*.log
+*.sqlite
+*.sqlite3
+*.db
