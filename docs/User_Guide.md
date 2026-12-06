@@ -1,6 +1,6 @@
 # giffgaff 使用教程
 
-> 🌐 [English Version](./User_Guide_EN.md)
+> 🌐 [English Version](./User_Guide_EN.md) | **中文版** · [← 返回 README](../README_ZH.md)
 
 ## 1. 打开giffgaff的eSIM更换网页
 

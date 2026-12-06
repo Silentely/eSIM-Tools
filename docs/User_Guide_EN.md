@@ -1,6 +1,6 @@
 # Giffgaff User Guide
 
-> 🌐 [中文版](./User_Guide.md)
+> 🌐 **English** | [中文版](./User_Guide.md) · [← Back to README](../README.md)
 
 ## 1. Open Giffgaff eSIM Replacement Web Page
 

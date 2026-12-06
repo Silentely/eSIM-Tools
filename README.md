@@ -7,285 +7,293 @@
 <br>
 <img src="https://img.shields.io/github/license/Silentely/eSIM-Tools?color=ff69b4" alt="License">
 <img src="https://img.shields.io/github/languages/code-size/Silentely/eSIM-Tools?color=blueviolet" alt="Code size">
-<img src="https://img.shields.io/github/last-commit/Silentely/eSIM-Tools/main?label=%E4%B8%8A%E6%AC%A1%E6%9B%B4%E6%96%B0&color=success" alt="上次更新">
+<img src="https://img.shields.io/github/last-commit/Silentely/eSIM-Tools/main?label=Last%20Update&color=success" alt="Last Update">
 <img src="https://api.netlify.com/api/v1/badges/8fc159e2-3996-4e1b-bf9d-1945a3474682/deploy-status" alt="Netlify Status">
 <br>
-<a href="./README_EN.md">🇺🇸 English Version</a>
+<br>
+<strong>🇺🇸 English</strong> | <a href="./README_ZH.md">🇨🇳 简体中文</a>
 <br>
 </div>
 
 <p align="center">
-  <img src="src/assets/og-image.png" alt="eSIM Tools - Giffgaff & Simyo eSIM 在线管理工具" width="600">
+  <img src="src/assets/og-image.png" alt="eSIM Tools - Giffgaff & Simyo eSIM Online Management" width="600">
 </p>
 
-## 📱 这是什么？
+## 📱 What is this?
 
-**eSIM Tools** 是一个免费的在线工具，帮助 **已有 Giffgaff 或 Simyo 号码的用户**：
+**eSIM Tools** is a free online toolkit that helps **existing Giffgaff or Simyo subscribers**:
 
-- 🔄 将物理 SIM 卡转换为 eSIM（无需换卡）
-- 📲 更换设备时快速转移 eSIM
-- 📷 生成 eSIM 二维码，扫码即可激活
+- 🔄 Convert physical SIM cards to eSIM (no card replacement needed)
+- 📲 Quickly transfer eSIM when changing devices
+- 📥 Direct eSIM fetch for Giffgaff users who already paid £10 in the official app
+- 📷 Generate eSIM QR codes and LPA strings for instant activation
 
-> 💡 **1-2 分钟即可完成**，无需联系客服，全程自动化
+> 💡 **Complete in 1–2 minutes**, no customer service contact needed, fully automated.
 
-> ⚠️ **适用范围说明**：本工具仅支持已有 Giffgaff 或 Simyo 号码的用户进行 eSIM 设备更换或物理 SIM 转 eSIM，不支持新用户直接申请号码。如需新开卡获取 eSIM，Giffgaff 用户可通过第三方修改版 APK/模块获取 eSIM 二维码后直接扫码激活，Simyo 用户请通过官方 APP 操作。
-
----
-
-## 🎁 新用户优惠
-
-如果你还没有号码，可以通过以下链接注册并获得话费赠送：
-
-- **🇳🇱 Simyo 用户**: 新开卡享受 [额外 5 欧元话费赠送](https://vriendendeal.simyo.nl/prepaid/AZzwPzb)
-- **🇬🇧 Giffgaff 用户**: 新开卡享受 [额外 5 英镑话费赠送](https://www.giffgaff.com/orders/affiliate/mowal44_1653194386268)
+> ⚠️ **Scope**: This tool is for **existing Giffgaff or Simyo subscribers only**. It supports eSIM device changes, physical SIM to eSIM conversion, and direct eSIM fetch (for Giffgaff £10 paid users) — not new number registration. To get a new eSIM, Giffgaff users can obtain the QR code via third-party modified APK/modules and scan it directly; Simyo users should use the official app.
 
 ---
 
-## ✨ 适合谁用？
+## 🎁 New User Offers
 
-### 🇬🇧 Giffgaff 用户
+If you don't have a number yet, register through these links to receive bonus credit:
 
-- ✅ 已有 Giffgaff 号码（英国运营商）
-- ✅ 想把物理 SIM 卡换成 eSIM
-- ✅ 换新手机需要重新激活 eSIM
-- ❌ 新用户申请号码（需先通过官方或第三方获取号码）
-
-### 🇳🇱 Simyo 用户
-
-- ✅ 已有 Simyo 号码（荷兰运营商，06 开头）
-- ✅ 需要更换设备或转换为 eSIM
-- ❌ 新用户申请号码（需先通过官方 APP 注册）
+- **🇳🇱 Simyo users**: New SIM activation gets [extra €5 credit](https://vriendendeal.simyo.nl/prepaid/AZzwPzb)
+- **🇬🇧 Giffgaff users**: New SIM activation gets [extra £5 credit](https://www.giffgaff.com/orders/affiliate/mowal44_1653194386268)
 
 ---
 
-## 🚀 快速开始
+## ✨ Who is this for?
 
-### 在线使用（推荐）
+### 🇬🇧 Giffgaff Users
 
-**👉 访问：[https://esim.cosr.eu.org](https://esim.cosr.eu.org)**
+- ✅ Have an existing Giffgaff number (UK carrier)
+- ✅ Want to switch from physical SIM to eSIM
+- ✅ Need to reactivate eSIM on a new device
+- ✅ Paid £10 in the official Giffgaff app and need to fetch the eSIM QR code directly
+- ❌ New users registering a number (must obtain a number through official or third-party channels first)
 
-- ✅ 无需安装，打开即用
-- ✅ 支持所有功能，定期更新
-- ✅ 支持离线使用，数据本地处理
+### 🇳🇱 Simyo Users
 
-### 使用流程
+- ✅ Have an existing Simyo number (Netherlands carrier, starting with `06`)
+- ✅ Need to change device or convert to eSIM
+- ❌ New users registering a number (must register through the official app first)
 
-#### 🇬🇧 Giffgaff（推荐：短信验证码激活）
+---
 
-1. **登录账户** - 选择安全登录方式
-2. **邮件/短信验证** - 输入收到的验证码
-3. **短信验证码激活** - 输入 6 位短信验证码
-4. **获取二维码** - 自动生成，扫码即可激活
+## 🚀 Quick Start
 
-> 📖 **图文教程**：[Giffgaff 使用教程](./docs/User_Guide.md)（含视频演示）
+### Online Usage (Recommended)
+
+**👉 Visit: [https://esim.cosr.eu.org](https://esim.cosr.eu.org)**
+
+- ✅ No installation needed, ready to use
+- ✅ Full feature support, regular updates
+- ✅ Bilingual UI (English / 简体中文), switchable at the top right
+- ✅ Offline-friendly PWA, local data processing
+
+### Usage Flow
+
+#### 🇬🇧 Giffgaff (Recommended: SMS Verification Activation)
+
+1. **Login** - Sign in via OAuth 2.0 PKCE (recommended) or Cookies
+2. **Email/SMS MFA Verification** - Enter the verification code received
+3. **Activate or Fetch eSIM** - Use SMS verification activation (6-digit code), or choose direct eSIM fetch if you already paid £10 in the official app
+4. **Get QR Code** - Automatically generated QR code & LPA string; scan to activate
+
+> 📖 **Step-by-Step Guide**: [Giffgaff User Guide](./docs/User_Guide_EN.md) (with video demo) | [中文教程](./docs/User_Guide.md)
 
 #### 🇳🇱 Simyo
 
-1. **账户登录** - 输入手机号（06 开头）和密码
-2. **选择服务** - 设备更换或获取现有 eSIM
-3. **验证码确认** - 输入短信验证码
-4. **扫码安装** - 使用生成的二维码在新设备上安装
+1. **Account Login** - Enter your Dutch phone number (starting with `06`) and password
+2. **Select Service** - Device change or retrieve existing eSIM
+3. **Verification Code** - Enter the email/SMS verification code
+4. **Scan to Install** - Scan the generated QR code on your new device and confirm installation
 
 ---
 
-## 🖼️ 界面预览
+## 🖼️ Interface Preview
 
-### 主页
+### Home
 
-![主页-功能总览](./src/assets/images/home-preview.jpg)
+![Home - Feature Overview](./src/assets/images/home-preview-en.jpg)
 
-### Giffgaff eSIM 工具
+### Giffgaff eSIM Tool
 
-![Giffgaff-工具界面](./src/assets/images/giffgaff-preview.jpg)
+![Giffgaff - Tool Interface](./src/assets/images/giffgaff-preview-en.jpg)
 
-### Simyo eSIM 工具
+### Simyo eSIM Tool
 
-![Simyo-工具界面](./src/assets/images/simyo-preview.jpg)
+![Simyo - Tool Interface](./src/assets/images/simyo-preview-en.jpg)
 
 ---
 
-## ❓ 常见问题
+## ❓ FAQ
 
-> 📌 更多用户反馈与排查方案，详见 [GitHub FAQ Issue #88](https://github.com/Silentely/eSIM-Tools/issues/88)（使用前建议先查阅）
+> 📌 For more user-reported issues and troubleshooting, see [GitHub FAQ Issue #88](https://github.com/Silentely/eSIM-Tools/issues/88) (recommended reading before use).
 
-### Giffgaff 相关
+### Giffgaff
 
 <details>
-<summary><strong>Q: 推荐使用哪种激活方式？</strong></summary>
+<summary><strong>Q: Which activation method is recommended?</strong></summary>
 
-**A**: 推荐"短信验证码激活"，全自动流程，只需输入短信验证码即可完成所有步骤。
+**A**: "SMS Verification Activation" is recommended for most users. It is fully automated — just enter the 6-digit SMS code and all steps complete automatically. If you already paid £10 in the official app without receiving the eSIM, try "Fetch eSIM Directly".
 </details>
 
 <details>
-<summary><strong>Q: 需要多久完成？</strong></summary>
+<summary><strong>Q: How long does it take?</strong></summary>
 
-**A**: 通常 1-2 分钟。发送验证码 → 输入验证码 → 自动激活 → 获取二维码。
+**A**: Usually 1–2 minutes: send code → enter code → auto activation → get QR code.
 </details>
 
 <details>
-<summary><strong>Q: 手动激活方式还能用吗？</strong></summary>
+<summary><strong>Q: Is manual activation still available?</strong></summary>
 
-**A**: 手动激活已于 2025 年 10 月 8 日被 Giffgaff 官方停用，请使用短信验证码激活。
+**A**: No. Manual activation was officially disabled by Giffgaff on October 8, 2025. Please use SMS verification activation or direct eSIM fetch.
 </details>
 
 <details>
-<summary><strong>Q: 误关页面怎么办？</strong></summary>
+<summary><strong>Q: What if I accidentally close the page?</strong></summary>
 
-**A**: 重新登录后系统会从可恢复节点继续。建议激活完成前保持页面开启。
+**A**: After logging in again, the system resumes from recoverable checkpoints. Keeping the page open until activation completes is still recommended.
 </details>
 
 <details>
-<summary><strong>Q: 什么时间可以激活？</strong></summary>
+<summary><strong>Q: When can I activate?</strong></summary>
 
-**A**: Giffgaff 服务窗口为英国时间 04:30 - 21:30。窗口外操作可能失败，页面会显示本地时间与英国时间对比。
+**A**: Giffgaff's service window is **04:30 – 21:30 UK time**. Operations outside this window may fail. The UI displays your local time alongside UK time for reference.
 </details>
 
 <details>
-<summary><strong>Q: 支持哪些设备？</strong></summary>
+<summary><strong>Q: Which devices are supported?</strong></summary>
 
 **A**:
 
-- **Apple**: iPhone XS/XR 及更新机型、iPhone SE 2 及更新
-- **Android**: Samsung Galaxy S20+、Google Pixel 3+、部分 OnePlus/华为机型
-- 详细兼容性请查看设备说明书
+- **Apple**: iPhone XS/XR and newer, iPhone SE (2nd gen) and newer
+- **Android**: Samsung Galaxy S20+, Google Pixel 3+, and selected OnePlus/Huawei models
+- Check your device manual for detailed eSIM compatibility
 
 </details>
 
-### Simyo 相关
+### Simyo
 
 <details>
-<summary><strong>Q: 支持哪些手机号格式？</strong></summary>
+<summary><strong>Q: Which phone number formats are supported?</strong></summary>
 
-**A**: 仅支持荷兰手机号（06 开头的 10 位数字）。
+**A**: Only Dutch mobile numbers (10 digits starting with `06`).
 </details>
 
 <details>
-<summary><strong>Q: 验证码收不到怎么办？</strong></summary>
+<summary><strong>Q: What if I cannot receive the verification code?</strong></summary>
 
-**A**: 可选择客服验证码选项，或检查短信拦截设置。
+**A**: Check your email/SMS spam filters, or use the customer service verification option if available.
 </details>
 
-### 安全与隐私
+### Security & Privacy
 
 <details>
-<summary><strong>Q: 数据安全吗？</strong></summary>
+<summary><strong>Q: Is my data safe?</strong></summary>
 
 **A**:
 
-- ✅ 所有数据处理均在本地进行
-- ✅ 不存储用户凭据信息
-- ✅ 开源透明，代码可审计
-- ✅ 建议在安全网络环境下使用
+- ✅ All data processing is performed locally in your browser
+- ✅ No user credentials are stored on any server
+- ✅ Open source and transparent — code is fully auditable
+- ✅ Recommended to use in a trusted network environment
 
 </details>
 
 ---
 
-## 🛠️ 本地部署（开发者）
+## 🛠️ Local Deployment (Developers)
 
 <details>
-<summary>点击展开查看部署说明</summary>
+<summary>Click to view deployment instructions</summary>
 
-### 快速开始
+### Quick Start
 
 ```bash
-# 1. 克隆仓库
+# 1. Clone repository
 git clone https://github.com/Silentely/eSIM-Tools.git
 cd eSIM-Tools
 
-# 2. 安装依赖
+# 2. Install dependencies
 pnpm install
 
-# 3. 配置环境变量
+# 3. Configure environment variables
 cp env.example .env
-# 编辑 .env 填写必要配置
+# Edit .env to fill in required configuration
 
-# 4. 启动开发服务器
+# 4. Start development server
 pnpm run dev
 
-# 5. 访问 http://localhost:3000
+# 5. Visit http://localhost:3000
 ```
 
-### 环境要求
+### Requirements
 
 - **Node.js** >= 18.0.0
-- **npm** >= 8.0.0
-- **现代浏览器**: Chrome 88+, Firefox 85+, Safari 14+, Edge 88+
+- **pnpm** >= 10.0.0
+- **Modern browser**: Chrome 90+, Firefox 85+, Safari 14+, Edge 90+
 
-### Netlify 部署
+### Netlify Deployment
 
-1. Fork 此仓库到你的 GitHub 账户
-2. 在 [Netlify](https://app.netlify.com) 中连接 GitHub 仓库
-3. 构建设置：
+1. Fork this repository to your GitHub account
+2. Connect the GitHub repository in [Netlify](https://app.netlify.com)
+3. Build settings:
    - Build command: `pnpm run build`
    - Publish directory: `dist`
-4. 配置环境变量（参考 `env.example`）
-5. 部署完成
+4. Configure environment variables (refer to `env.example`)
+5. Deploy complete
 
 </details>
 
 ---
 
-## 📚 详细文档
+## 📚 Documentation
 
-- **使用教程**
-  - [Giffgaff 使用教程](./docs/User_Guide.md) | [English](./docs/User_Guide_EN.md)
+- **README**
+  - [English (Default)](./README.md) | [简体中文](./README_ZH.md)
 
-- **技术参考**（开发者）
-  - [通知系统使用指南](./docs/guides/notification-system.md)
-  - [安全指南](./docs/SECURITY.md)
+- **User Guides**
+  - [Giffgaff User Guide (EN)](./docs/User_Guide_EN.md) | [Giffgaff 使用教程 (中文)](./docs/User_Guide.md)
 
----
-
-## 🔧 技术特性
-
-- 🚀 **极简设计** - 原生 JavaScript，无框架依赖，打包体积小
-- ⚡ **快速响应** - 全球 CDN 加速，首屏加载 < 1.2 秒
-- 🔒 **隐私安全** - 所有数据本地处理，不上传服务器
-- 📦 **离线可用** - 支持断网使用，网络波动不影响操作
-- 🎯 **现代标准** - PWA、Web Vitals 优化，移动端友好
-
-> 💻 **开发者文档**: 查看 [通知系统指南](./docs/guides/notification-system.md) 和 [安全指南](./docs/SECURITY.md)
+- **Technical Reference** (Developers)
+  - [Notification System Guide](./docs/guides/notification-system.md)
+  - [Security Guide](./docs/SECURITY.md)
 
 ---
 
-## 🤝 贡献指南
+## 🔧 Technical Features
 
-欢迎贡献代码和提出建议！
+- 🚀 **Minimalist Design** - Vanilla JavaScript, zero frontend framework dependencies, small bundle size
+- ⚡ **Fast Response** - Global CDN acceleration, First Contentful Paint < 1.2s
+- 🔒 **Privacy & Security** - Local data processing, no server-side credential storage
+- 📦 **Offline Ready** - PWA support with resilient state recovery
+- 🎯 **Modern Standards** - Bilingual i18n (EN/ZH), Web Vitals optimized, mobile-friendly
 
-### 参与方式
+> 💻 **Developer Documentation**: See [Notification System Guide](./docs/guides/notification-system.md) and [Security Guide](./docs/SECURITY.md)
 
-1. 🍴 Fork 项目仓库
-2. 🌿 创建功能分支 (`git checkout -b feature/AmazingFeature`)
-3. 💾 按规范提交 (`git commit -m '✨ feat(core): 新增二维码缓存逻辑'`)
-4. 📤 推送分支 (`git push origin feature/AmazingFeature`)
-5. 🔃 创建 Pull Request
+---
 
-### 提交规范
+## 🤝 Contributing
+
+Contributions and suggestions are welcome!
+
+### How to Contribute
+
+1. 🍴 Fork the repository
+2. 🌿 Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. 💾 Commit following the convention (`git commit -m '✨ feat(core): add QR code caching'`)
+4. 📤 Push your branch (`git push origin feature/AmazingFeature`)
+5. 🔃 Open a Pull Request
+
+### Commit Convention
 
 ```bash
-# 格式：<emoji> <type>(scope): <中文描述>
-✨ feat(auth): 新增登录态自动续期
-🐛 fix(simyo): 修复验证码重试逻辑
-📝 docs(readme): 更新安装说明
+# Format: <emoji> <type>(scope): <description>
+✨ feat(auth): add automatic session renewal
+🐛 fix(simyo): fix verification code retry logic
+📝 docs(readme): update installation instructions
 ```
 
-**可用命令**：
+**Available Commands**:
 
-- `pnpm run hooks:install` - 安装 Git 钩子
-- `npm test` - 运行测试
-- `pnpm run quality-check` - 代码质量检查
-- `pnpm run security-check` - 安全扫描
+- `pnpm run hooks:install` - Install Git hooks
+- `pnpm test` - Run unit & security tests
+- `pnpm run check:links` - Verify static asset links
+- `pnpm run quality-check` - Code quality checks
+- `pnpm run security-check` - Security scan
 
 ---
 
-## 📞 支持与反馈
+## 📞 Support & Feedback
 
-遇到问题或有建议？
+If you encounter issues or have suggestions:
 
-- 📋 [提交 Issue](https://github.com/Silentely/eSIM-Tools/issues)
-- 📖 查看 [项目文档](./docs/)
-- 💬 参与社区讨论
+- 📋 [Submit an Issue](https://github.com/Silentely/eSIM-Tools/issues)
+- 📖 View [Project Documentation](./docs/)
+- 💬 Join community discussions
 
 ---
 
@@ -301,26 +309,25 @@ pnpm run dev
 
 ---
 
-## 🤝 贡献者公约
+## Code of Conduct
 
-本项目遵循[贡献者公约](CODE_OF_CONDUCT.md)行为准则。
+This project follows the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.md).
 
-## 许可证
+## 📄 License
 
-- 本项目的所有代码除另有说明外,均按照 [MIT License](LICENSE) 发布。
-- 本项目的README.md，wiki等资源基于 [CC BY-NC-SA 4.0][CC-NC-SA-4.0] 这意味着你可以拷贝、并再发行本项目的内容，<br/>
-  但是你将必须同样**提供原作者信息以及协议声明**。同时你也**不能将本项目用于商业用途**，按照我们狭义的理解<br/>
-  (增加附属条款)，凡是**任何盈利的活动皆属于商业用途**。
-- 请在遵守当地相关法律法规的前提下使用本项目。
+- All code in this project, unless otherwise stated, is released under the [MIT License](LICENSE).
+- README.md, wiki, and other resources in this project are licensed under [CC BY-NC-SA 4.0][CC-NC-SA-4.0]. This means you may copy and redistribute project content,<br/>
+  but you must also **provide original author attribution and license notice**. At the same time, you **may not use this project for commercial purposes** under our narrow interpretation<br/>
+  (additional clause): any **profit-generating activity is considered commercial use**.
+- Please use this project in compliance with local laws and regulations.
 
-## 免责声明
+## ⚖️ Disclaimer
 <p align="center">
-  <img src="https://github.com/docker/dockercraft/raw/master/docs/img/contribute.png?raw=true" alt="贡献图示">
+  <img src="https://github.com/docker/dockercraft/raw/master/docs/img/contribute.png?raw=true" alt="Contribution illustration">
 </p>
-本工具仅供学习和个人使用，请遵守相关服务条款。使用本工具产生的任何问题，开发者不承担责任。请在遵守当地法律法规的前提下使用。
+This tool is for learning and personal use only. Please comply with the relevant terms of service. The developer is not responsible for any issues caused by using this tool. Please use it in accordance with local laws and regulations.
 
-[github-hosts]: https://raw.githubusercontent.com/racaljk/hosts/master/hosts "hosts on Github"
-[CC-NC-SA-4.0]: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh
+[CC-NC-SA-4.0]: https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 ---
 
