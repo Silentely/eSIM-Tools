@@ -204,7 +204,7 @@ export class UIController {
 
             // 插入到 section 内容的最前面
             const firstChild = section.querySelector('.section-content, .card, .mb-3, h3, h4, h5');
-            if (firstChild) {
+            if (firstChild && firstChild.parentNode === section) {
                 section.insertBefore(warningEl, firstChild);
             } else {
                 section.prepend(warningEl);
@@ -434,7 +434,7 @@ export class UIController {
      */
     showMemberInfo(memberData) {
         const state = stateManager.getState();
-        const simStatus = String(memberData?.sim?.status || state.simStatus || '').trim().toUpperCase();
+        const simStatus = String((memberData && memberData.sim && memberData.sim.status) || state.simStatus || '').trim().toUpperCase();
         const isSimActive = isActiveSim(simStatus);
 
         let warningHtml = '';
@@ -595,7 +595,7 @@ export class UIController {
             // 有意使用原生 console.log（勿改为 Logger.log）：Logger.log 在生产环境会被抑制，
             // 而这里输出的 LPA 长度等信息是用户出问题时复制到 issue 供作者排查的关键线索
             console.log('[Giffgaff] Displaying eSIM result, LPA length:', state.lpaString.length);
-            if (state?.lpaString) {
+            if (state && state.lpaString) {
                 recordEsimSuccess('giffgaff', state.lpaString).catch(() => {});
             }
 

@@ -958,7 +958,7 @@ class GiffgaffApp {
 
             uiController.showMemberInfo(result.data);
 
-            const simStatus = String(result.data?.sim?.status || '').trim().toUpperCase();
+            const simStatus = String((result.data && result.data.sim && result.data.sim.status) || '').trim().toUpperCase();
             if (simStatus && !isActiveSim(simStatus)) {
                 uiController.showStatus(elements.memberStatus, t('giffgaff.app.error.simStatusAbnormal', { status: simStatus }), "warning");
                 return;

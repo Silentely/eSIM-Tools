@@ -57,10 +57,10 @@ export class ESimService {
 
             // 保存会员信息
             stateManager.setState({
-                memberId: data.data.memberProfile?.id || "",
-                memberName: data.data.memberProfile?.memberName || "",
-                phoneNumber: data.data.sim?.phoneNumber || "",
-                simStatus: data.data.sim?.status || ""
+                memberId: (data.data.memberProfile && data.data.memberProfile.id) || "",
+                memberName: (data.data.memberProfile && data.data.memberProfile.memberName) || "",
+                phoneNumber: (data.data.sim && data.data.sim.phoneNumber) || "",
+                simStatus: (data.data.sim && data.data.sim.status) || ""
             });
 
             return {
@@ -517,7 +517,7 @@ export class ESimService {
             if (/SSN.*ICCID.*not exist|SSN.*不存在/i.test(msg)) {
                 return t('giffgaff.esim.errors.ssnNotFound');
             }
-            const isSwapBadRequest = parsed?.details?.code === 'SIM_SWAP_BAD_REQUEST' || /sim.*状态|bad request/i.test(msg);
+            const isSwapBadRequest = (parsed && parsed.details && parsed.details.code === 'SIM_SWAP_BAD_REQUEST') || /sim.*状态|bad request/i.test(msg);
             if (isSwapBadRequest) {
                 return t('giffgaff.app.error.smsSendFailedDetailed', { message: msg });
             }
