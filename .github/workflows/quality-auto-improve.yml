@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       quality-run:
-        description: ID of the completed main-branch quality run
+        description: ID of the completed quality run for this main commit
         required: true
         type: string
 
@@ -14,21 +14,21 @@ permissions:
 
 jobs:
   auto-improve:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Verify quality run provenance
-        id: source
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ inputs.quality-run }}
         run: |
           [[ "$RUN_ID" =~ ^[0-9]+$ ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" |
-            jq -er --arg repo "$GITHUB_REPOSITORY" '
+            jq -e --arg repo "$GITHUB_REPOSITORY" --arg sha "$GITHUB_SHA" '
               select(.path == ".github/workflows/quality-gate.yml" and .status == "completed"
-                and .event == "push" and .head_branch == "main" and .head_repository.full_name == $repo)
-              | "sha=\(.head_sha)"' >> "$GITHUB_OUTPUT"
+                and .event == "push" and .head_branch == "main" and .head_repository.full_name == $repo
+                and .head_sha == $sha) | true' >/dev/null
 
       - name: 下载质量报告
         id: download
@@ -80,7 +80,7 @@ jobs:
         if: steps.guard.outputs.need_improvement == 'yes'
         uses: actions/checkout@v4
         with:
-          ref: ${{ steps.source.outputs.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: 安装 pnpm
