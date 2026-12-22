@@ -1,11 +1,12 @@
 name: 质量自动改进
 
 on:
-  workflow_run:
-    workflows:
-      - 质量守卫
-    types:
-      - completed
+  workflow_dispatch:
+    inputs:
+      quality-run:
+        description: ID of the completed main-branch quality run
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -13,13 +14,22 @@ permissions:
 
 jobs:
   auto-improve:
-    if: >-
-      ${{
-        github.event.workflow_run.conclusion != 'cancelled' &&
-        github.event.workflow_run.head_repository.full_name == github.repository
-      }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
+      - name: Verify quality run provenance
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.quality-run }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" |
+            jq -er --arg repo "$GITHUB_REPOSITORY" '
+              select(.path == ".github/workflows/quality-gate.yml" and .status == "completed"
+                and .event == "push" and .head_branch == "main" and .head_repository.full_name == $repo)
+              | "sha=\(.head_sha)"' >> "$GITHUB_OUTPUT"
+
       - name: 下载质量报告
         id: download
         continue-on-error: true
@@ -27,7 +37,7 @@ jobs:
         with:
           name: quality-report
           path: quality-report
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ inputs.quality-run }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: 解析质量评分
@@ -70,7 +80,7 @@ jobs:
         if: steps.guard.outputs.need_improvement == 'yes'
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ steps.source.outputs.sha }}
           persist-credentials: false
 
       - name: 安装 pnpm

@@ -4,15 +4,22 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: esim-quality-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   quality-gate:
     name: 质量与构建校验
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: 拉取仓库代码
         uses: actions/checkout@v4
@@ -25,9 +32,10 @@ jobs:
         with:
           node-version: '20'
           cache: 'pnpm'
+          cache-dependency-path: pnpm-lock.yaml
 
       - name: 安装依赖
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --fetch-retries=1 --fetch-retry-mintimeout=1000
 
       - name: 运行质量检查脚本
         id: quality
@@ -137,20 +145,20 @@ jobs:
 
       - name: 若质量检查失败则终止
         if: steps.quality.outcome == 'failure'
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --fetch-retries=1 --fetch-retry-mintimeout=1000
           exit 1
 
       - name: 若安全检查失败则终止
         if: steps.security.outcome == 'failure'
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --fetch-retries=1 --fetch-retry-mintimeout=1000
           exit 1
 
       - name: 若测试失败则终止
         if: steps.test.outcome == 'failure'
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --fetch-retries=1 --fetch-retry-mintimeout=1000
           exit 1
 
       - name: 若构建失败则终止
         if: steps.build.outcome == 'failure'
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --fetch-retries=1 --fetch-retry-mintimeout=1000
           exit 1

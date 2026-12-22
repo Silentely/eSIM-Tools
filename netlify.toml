@@ -1,4 +1,6 @@
 [build]
+  # Netlify skips the deploy when all changes are limited to repository documentation.
+  ignore = "test -n \"$CACHED_COMMIT_REF\" && test -n \"$COMMIT_REF\" && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- . ':(exclude)README.md' ':(exclude)AGENTS.md' ':(exclude)CHANGELOG.md' ':(exclude)LICENSE'"
   # 构建命令
   command = "pnpm run build --silent"
   # 发布目录：仅暴露构建后的 dist 输出
