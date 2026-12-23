@@ -95,7 +95,7 @@ async function optimizeImage(inputPath, outputPath, format, options = {}) {
     const outputSize = (await stat(outputPath)).size;
     const savings = ((inputSize - outputSize) / inputSize * 100).toFixed(1);
     
-    BuildLogger.success(' 优化完成: ${path.basename(inputPath)} -> ${format.toUpperCase()} (节省 ${savings}%)');
+    BuildLogger.success(` 优化完成: ${path.basename(inputPath)} -> ${format.toUpperCase()} (节省 ${savings}%)`);
     return { success: true, inputSize, outputSize, savings };
   } catch (error) {
     console.error(`❌ 优化失败: ${path.basename(inputPath)}`, error.message);
@@ -171,7 +171,7 @@ async function generateThumbnails(inputPath, filename) {
       .jpeg({ quality: 80, progressive: true })
       .toFile(thumbnailPath);
     
-    BuildLogger.success(' 缩略图生成: ${path.basename(thumbnailPath)}');
+    BuildLogger.success(` 缩略图生成: ${path.basename(thumbnailPath)}`);
     return { success: true, skipped: false };
   } catch (error) {
     console.error(`❌ 缩略图生成失败: ${filename}`, error.message);
@@ -269,7 +269,7 @@ async function optimizeImages() {
   
   // 检查输入目录是否存在
   if (!fs.existsSync(config.inputDir)) {
-    BuildLogger.warn('  输入目录不存在，创建示例目录: ${config.inputDir}');
+    BuildLogger.warn(`  输入目录不存在，创建示例目录: ${config.inputDir}`);
     fs.mkdirSync(config.inputDir, { recursive: true });
     
     // 创建示例文件
@@ -298,9 +298,9 @@ async function optimizeImages() {
   
   BuildLogger.log(`\n🎉 优化完成!`);
   BuildLogger.log(`⏱️  用时: ${duration}秒`);
-  BuildLogger.success(' 成功: ${results.successful}');
+  BuildLogger.success(` 成功: ${results.successful}`);
   BuildLogger.log(`⏭️  跳过: ${results.skipped}`);
-  BuildLogger.error(' 失败: ${results.failed}');
+  BuildLogger.error(` 失败: ${results.failed}`);
   if (results.totalSavings > 0) {
     const avgSavings = (results.totalSavings / results.successful).toFixed(1);
     BuildLogger.log(`💾 平均节省空间: ${avgSavings}%`);
@@ -308,7 +308,7 @@ async function optimizeImages() {
   BuildLogger.log(`📁 输出目录: ${config.outputDir}`);
   
   if (results.failed > 0) {
-    BuildLogger.warn('  有 ${results.failed} 个文件处理失败');
+    BuildLogger.warn(`  有 ${results.failed} 个文件处理失败`);
     process.exit(1);
   }
 }
