@@ -7,53 +7,168 @@
     <meta name="robots" content="noindex">
     <title>giffgaff OAuth</title>
     <link rel="icon" href="/src/assets/favicon.ico" type="image/x-icon">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="/src/styles/design-system.css">
+    <link rel="stylesheet" href="/src/giffgaff/styles/giffgaff-oauth-prepare.css">
     <script type="module" src="/src/giffgaff/js/oauth-prepare.js"></script>
 </head>
-<body>
-    <main class="container main-container py-4">
-        <h1 class="h3 mb-3">
-            <span class="lang-zh">准备 giffgaff 授权</span>
-            <span class="lang-en">Prepare giffgaff authorization</span>
-        </h1>
+<body class="prepare-body">
+    <main class="prepare-shell">
+        <div class="prepare-topbar">
+            <div class="prepare-topbar-actions">
+                <a class="prepare-guide-link lang-zh" href="https://github.com/Silentely/eSIM-Tools/blob/main/docs/User_Guide.md#oauth方式登录" target="_blank" rel="noopener noreferrer">
+                    <span>OAuth 指南</span>
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 3h7v7M13 3L6 10"/>
+                    </svg>
+                </a>
+                <a class="prepare-guide-link lang-en" href="https://github.com/Silentely/eSIM-Tools/blob/main/docs/User_Guide_EN.md#oauth-login" target="_blank" rel="noopener noreferrer">
+                    <span>OAuth Guide</span>
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 3h7v7M13 3L6 10"/>
+                    </svg>
+                </a>
+                <button id="languageSwitcher" type="button" class="lang-switch prepare-lang-btn" aria-label="Switch language">🌐 EN</button>
+            </div>
+        </div>
 
-        <section id="authorizationInstructions" hidden>
-            <ol class="mb-3">
-                <li>
-                    <span class="lang-zh">在本标签页按 F12，或右键选择「检查」，打开开发者工具的 <strong>网络（Network）</strong>面板。</span>
-                    <span class="lang-en">Press F12 or right-click and select “Inspect” in this tab, then open the <strong>Network</strong> panel.</span>
-                </li>
-                <li>
-                    <span class="lang-zh">点击下方「继续授权」，授权请求会在本标签页发出。</span>
-                    <span class="lang-en">Click “Continue to authorization” below to send the request in this tab.</span>
-                </li>
-                <li>
-                    <span class="lang-zh">在 Network 中选中 <code>callback/?code=…</code>，复制 <strong>Headers → General → Request URL</strong>。也可以从 <code>authorize</code> 的 <code>303</code> 响应中复制 <strong>Response Headers → Location</strong>。</span>
-                    <span class="lang-en">In Network, select <code>callback/?code=…</code> and copy <strong>Headers → General → Request URL</strong>. You can also copy <strong>Response Headers → Location</strong> from the <code>303</code> <code>authorize</code> response.</span>
-                </li>
-                <li>
-                    <span class="lang-zh">切回原来的 eSIM-Tools 标签页，粘贴完整回调 URL，点击「处理回调」。</span>
-                    <span class="lang-en">Return to the original eSIM-Tools tab, paste the full callback URL, then click “Process callback”.</span>
-                </li>
-            </ol>
+        <article class="prepare-card">
+            <header class="prepare-header">
+                <h1 class="prepare-title">
+                    <span class="lang-zh">准备 giffgaff 授权</span>
+                    <span class="lang-en">Prepare giffgaff authorization</span>
+                </h1>
+                <p class="prepare-subtitle">
+                    <span class="lang-zh">保持原 eSIM-Tools 标签页打开，稍后要切回去粘贴回调。</span>
+                    <span class="lang-en">Keep the original eSIM-Tools tab open so you can paste the callback there.</span>
+                </p>
+            </header>
 
-            <p>
-                <span class="lang-zh">如果跳转后找不到记录，请在 Network 工具栏勾选 <strong>Keep log / Preserve log</strong>，确认官网已登录，再从原工具页重新开始。</span>
-                <span class="lang-en">If the request is missing after navigation, enable <strong>Keep log / Preserve log</strong> in the Network toolbar, check that you are signed in to giffgaff, and restart from the original tool tab.</span>
+            <section id="authorizationInstructions" hidden>
+                <ol class="prepare-steps">
+                    <li class="prepare-step prepare-step--primary">
+                        <span class="prepare-step-num" aria-hidden="true">1</span>
+                        <div class="prepare-step-body">
+                            <h2 class="prepare-step-title">
+                                <span class="lang-zh">先在本标签页打开 Network</span>
+                                <span class="lang-en">Open Network in this tab first</span>
+                            </h2>
+                            <p class="prepare-step-desc">
+                                <span class="lang-zh">按 <kbd>F12</kbd> 或右键「检查」，切到 <strong>网络（Network）</strong> 并选中筛选 <strong>「全部 / All」</strong>。</span>
+                                <span class="lang-en">Press <kbd>F12</kbd> or right-click “Inspect”, open <strong>Network</strong>, and select the <strong>All</strong> filter.</span>
+                            </p>
+                            <div class="prepare-action-box">
+                                <a id="continueAuthorization" class="prepare-cta" rel="noreferrer">
+                                    <span class="lang-zh">继续授权</span>
+                                    <span class="lang-en">Continue to authorization</span>
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M3 8h10M9 4l4 4-4 4"/>
+                                    </svg>
+                                </a>
+                                <p class="prepare-action-hint">
+                                    <span class="lang-zh">点击后请保持 Network 开启。</span>
+                                    <span class="lang-en">Leave Network open after clicking.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="prepare-step">
+                        <span class="prepare-step-num" aria-hidden="true">2</span>
+                        <div class="prepare-step-body">
+                            <h2 class="prepare-step-title">
+                                <span class="lang-zh">复制回调请求 URL</span>
+                                <span class="lang-en">Copy the callback Request URL</span>
+                            </h2>
+                            <p class="prepare-step-desc">
+                                <span class="lang-zh">在网络列表中找到 <code>callback/?code=…</code> 行，复制其完整地址：</span>
+                                <span class="lang-en">Select the <code>callback/?code=…</code> row in Network and copy its full URL:</span>
+                            </p>
+                            <div class="prepare-path-chips">
+                                <span class="prepare-chip">
+                                    <span class="lang-zh">标头</span>
+                                    <span class="lang-en">Headers</span>
+                                </span>
+                                <span class="prepare-chip-sep" aria-hidden="true">→</span>
+                                <span class="prepare-chip">
+                                    <span class="lang-zh">常规</span>
+                                    <span class="lang-en">General</span>
+                                </span>
+                                <span class="prepare-chip-sep" aria-hidden="true">→</span>
+                                <span class="prepare-chip prepare-chip--accent">
+                                    <span class="lang-zh">请求 URL</span>
+                                    <span class="lang-en">Request URL</span>
+                                </span>
+                            </div>
+                            <p class="prepare-red-note">
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="8" cy="8" r="6.5"/>
+                                    <path d="M8 5v3.5M8 11h.01"/>
+                                </svg>
+                                <span>
+                                    <span class="lang-zh"><code>callback</code> 行可能会标红，但请求 URL 仍可正常复制。</span>
+                                    <span class="lang-en">The <code>callback</code> row may appear in red, but its Request URL can still be copied.</span>
+                                </span>
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="prepare-step">
+                        <span class="prepare-step-num" aria-hidden="true">3</span>
+                        <div class="prepare-step-body">
+                            <h2 class="prepare-step-title">
+                                <span class="lang-zh">返回原标签页粘贴并处理</span>
+                                <span class="lang-en">Return, paste, and process</span>
+                            </h2>
+                            <p class="prepare-step-desc">
+                                <span class="lang-zh">切回原来的 eSIM-Tools 标签页，粘贴完整回调 URL，点击「处理回调」。</span>
+                                <span class="lang-en">Switch back to the original eSIM-Tools tab, paste the full callback URL, and click “Process callback”.</span>
+                            </p>
+                        </div>
+                    </li>
+                </ol>
+
+                <details class="prepare-troubleshoot">
+                    <summary class="prepare-troubleshoot-summary">
+                        <span>
+                            <span class="lang-zh">遇到 Cookie 过多或找不到回调？</span>
+                            <span class="lang-en">Too many cookies or a missing callback?</span>
+                        </span>
+                        <svg class="prepare-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 6l4 4 4-4"/>
+                        </svg>
+                    </summary>
+                    <div class="prepare-troubleshoot-body">
+                        <ul class="prepare-troubleshoot-list">
+                            <li>
+                                <span class="lang-zh"><strong>跳转提示 Cookie 过多。</strong>在浏览器设置的「Cookie 与网络数据」中搜索 <code>giffgaff.com</code>，删除该站点及相关子域名的 Cookie。重新登录 giffgaff 官网，再回原 eSIM-Tools 标签页重新开始 OAuth 登录。</span>
+                                <span class="lang-en"><strong>The redirect reports too many cookies.</strong> In your browser’s cookie and site data settings, search for <code>giffgaff.com</code> and remove cookies for that site and its related subdomains. Sign in to giffgaff again, then restart OAuth from the original eSIM-Tools tab.</span>
+                            </li>
+                            <li>
+                                <span class="lang-zh">可改在 <code>authorize</code> 的 <code>303</code> 响应中复制 <strong>响应标头 → <code>Location</code></strong>（Response Headers → Location）。</span>
+                                <span class="lang-en">Alternatively, select the <code>303</code> <code>authorize</code> request and copy <strong>Response Headers → <code>Location</code></strong>.</span>
+                            </li>
+                            <li>
+                                <span class="lang-zh">若跳转后列表被清空，可在网络工具栏勾选 <strong>保留日志 / Keep log / Preserve log</strong>，确认官网已登录，再从原 eSIM-Tools 标签页重新开始。</span>
+                                <span class="lang-en">If entries clear after navigation, enable <strong>Keep log / Preserve log</strong> in the Network toolbar, verify you are signed in to giffgaff, and restart from the original eSIM-Tools tab.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </details>
+            </section>
+
+            <p id="missingAuthorization" class="prepare-alert" role="alert" hidden>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 2L1.5 13.5h13L8 2z"/>
+                    <path d="M8 6.5v3M8 11.5h.01"/>
+                </svg>
+                <span>
+                    <span class="lang-zh">缺少此次授权的参数。请回到 eSIM-Tools 标签页，重新点击「开始 OAuth 登录」。</span>
+                    <span class="lang-en">This authorization request is missing its parameters. Return to the eSIM-Tools tab and click “Start OAuth login” again.</span>
+                </span>
             </p>
 
-            <a id="continueAuthorization" class="btn btn-primary" rel="noreferrer">
-                <span class="lang-zh">继续授权</span>
-                <span class="lang-en">Continue to authorization</span>
-            </a>
-        </section>
-
-        <p id="missingAuthorization" role="alert" hidden>
-            <span class="lang-zh">缺少此次授权的参数。请回到 eSIM-Tools 标签页，重新点击「开始 OAuth 登录」。</span>
-            <span class="lang-en">This authorization request is missing its parameters. Return to the eSIM-Tools tab and click “Start OAuth login” again.</span>
-        </p>
-        <noscript>请启用 JavaScript 后重新开始 OAuth 登录。 Enable JavaScript and start OAuth login again.</noscript>
+            <noscript class="prepare-noscript">请启用 JavaScript 后重新开始 OAuth 登录。 Enable JavaScript and start OAuth login again.</noscript>
+        </article>
     </main>
 </body>
 </html>

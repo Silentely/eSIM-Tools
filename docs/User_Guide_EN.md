@@ -14,12 +14,22 @@ Choose OAuth or Cookies login method (OAuth method is recommended)
 
 ### OAuth Login
 
-1. Sign in on the [giffgaff website](https://www.giffgaff.com) in a separate tab, then return to eSIM-Tools.
-2. Click **Start OAuth login**. In the new **authorization preparation tab**, press F12 or right-click and choose “Inspect”, then open **Network**.
-3. Leave Network open and click **Continue to authorization** in the preparation tab. Select the `callback/?code=…` entry and copy the full `giffgaff://auth/callback/?code=…&state=…` from **Headers → General → Request URL**. You can also copy **Response Headers → Location** from the `303` `authorize` response.
-4. Return to the **original eSIM-Tools tab**, paste the callback URL, and click **Process callback**.
+1. **Sign in to giffgaff.** Sign in on the [giffgaff website](https://www.giffgaff.com) in a separate tab, then return to eSIM-Tools.
+2. **Open the authorization preparation tab.** Click “Start OAuth login”. In the new tab, press F12 or right-click and choose “Inspect”, then open **Network** and select **All**.
+3. **Continue and copy the callback.** With Network open, click “Continue to authorization”. Select the `callback/?code=…` entry and copy the full address from **Headers → General → Request URL**. You can copy the URL even if the entry appears in red.
 
-If the new tab did not open, click **open the authorization preparation page** in the original tool tab. If the request is missing after navigation, enable **Keep log / Preserve log** in the Network toolbar, verify that you are signed in to giffgaff, and restart from the original tool tab.
+   ![Edge Network panel on the authorization preparation page, showing the callback Request URL under Headers and General](image/giffgaff-oauth-network.png)
+
+   The screenshot shows the right-hand Network panel in Chinese Edge. **标头 → 常规 → 请求 URL** is **Headers → General → Request URL**. The URL uses example values. Use the **Keep log** option shown in the toolbar only if the request is missing after navigation.
+
+4. **Process the callback in the original tab.** Switch back to the eSIM-Tools tab that started this attempt, paste the complete `giffgaff://auth/callback/?code=…&state=…` URL, and click “Process callback”.
+
+**Troubleshooting**
+
+- **The new tab did not open**. Click “open the authorization preparation page” in the original tool tab.
+- **The redirect reports too many cookies**. Open your browser’s cookie and site data settings and search for `giffgaff.com`. Remove only the cookies for that site and its related subdomains, such as `id.giffgaff.com`. Sign in to giffgaff again, return to the original eSIM-Tools tab, and click “Start OAuth login” to retry from the preparation page.
+- **You only see the `authorize` request**. Select the entry with status `303` and copy the full URL from **Response Headers → Location**.
+- **The request is missing after navigation**. Verify that you are signed in to giffgaff, enable **Keep log / Preserve log** in the Network toolbar, then restart from the original tool tab. Use the callback from the new attempt.
 
 ## 3. MFA Authentication
 

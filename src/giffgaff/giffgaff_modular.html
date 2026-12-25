@@ -363,27 +363,32 @@
                         </h5>
 
                         <div class="alert alert-info mb-4">
-                            <ol class="mb-2">
+                            <ol class="mb-2 ps-3">
                                 <li>
-                                    <span class="lang-zh">先在 <a href="https://www.giffgaff.com" target="_blank" rel="noopener noreferrer">giffgaff 官网</a>登录，再返回本页。</span>
-                                    <span class="lang-en">Sign in on the <a href="https://www.giffgaff.com" target="_blank" rel="noopener noreferrer">giffgaff website</a>, then return here.</span>
+                                    <span class="lang-zh"><strong>先登录官网。</strong>在另一标签页登录 <a href="https://www.giffgaff.com" target="_blank" rel="noopener noreferrer">giffgaff</a>，再切回本页。</span>
+                                    <span class="lang-en"><strong>Sign in to giffgaff.</strong> Open the <a href="https://www.giffgaff.com" target="_blank" rel="noopener noreferrer">giffgaff website</a> in another tab, sign in, then return here.</span>
                                 </li>
                                 <li>
-                                    <span class="lang-zh">点击「开始 OAuth 登录」，在新开的授权预备页先打开 <strong>网络（Network）</strong>面板，再点击「继续授权」。</span>
-                                    <span class="lang-en">Click “Start OAuth login”. In the new preparation tab, open <strong>Network</strong> before clicking “Continue to authorization”.</span>
+                                    <span class="lang-zh"><strong>在预备页授权。</strong>点击「开始 OAuth 登录」后，在新开的预备页先打开开发者工具的<strong>网络（Network）</strong>面板，再点「继续授权」。</span>
+                                    <span class="lang-en"><strong>Continue in the preparation tab.</strong> Click “Start OAuth login”, then open DevTools → <strong>Network</strong> in the new tab before clicking “Continue to authorization”.</span>
                                 </li>
                                 <li>
-                                    <span class="lang-zh">从 Network 复制包含 <code>code</code> 和 <code>state</code> 的完整回调 URL，再切回本页粘贴。</span>
-                                    <span class="lang-en">Copy the full callback URL with <code>code</code> and <code>state</code> from Network, then return here to paste it.</span>
+                                    <span class="lang-zh"><strong>把回调贴回本页。</strong>在 Network 选中 <code>callback/?code=…</code>，复制完整的「请求 URL」，切回本页粘贴并点「处理回调」。</span>
+                                    <span class="lang-en"><strong>Paste the callback here.</strong> In Network, select <code>callback/?code=…</code> and copy its full Request URL. Return to this tab, paste it, and click “Process callback”.</span>
                                 </li>
                             </ol>
-                            <p class="mb-0"><code>giffgaff://auth/callback/?code=EXAMPLE&amp;state=EXAMPLE</code></p>
+                            <p class="small mb-2">
+                                <span class="lang-zh"><strong>如果跳转提示 Cookie 过多：</strong>在浏览器设置的「Cookie 与网络数据」中清除 <code>giffgaff.com</code> 的相关 Cookie，重新登录官网，再回本页开始 OAuth 登录。</span>
+                                <span class="lang-en"><strong>If the redirect reports too many cookies:</strong> Open your browser’s cookie and site data settings, remove the cookies for <code>giffgaff.com</code>, then sign in to giffgaff again and restart OAuth here.</span>
+                            </p>
+                            <a class="lang-zh" href="https://github.com/Silentely/eSIM-Tools/blob/main/docs/User_Guide.md#oauth方式登录" target="_blank" rel="noopener noreferrer">查看 Network 截图与排查步骤</a>
+                            <a class="lang-en" href="https://github.com/Silentely/eSIM-Tools/blob/main/docs/User_Guide_EN.md#oauth-login" target="_blank" rel="noopener noreferrer">See the Network screenshot and troubleshooting steps</a>
                         </div>
 
                         <div class="btn-group">
                             <button id="oauthLoginBtn" class="btn btn-primary">
                                 <i class="fas fa-sign-in-alt me-2"></i>
-                                <span class="lang-zh">开始OAuth登录</span>
+                                <span class="lang-zh">开始 OAuth 登录</span>
                                 <span class="lang-en">Start OAuth login</span>
                             </button>
                         </div>
@@ -400,13 +405,18 @@
 
                         <!-- OAuth回调处理区域 -->
                         <div id="oauthCallbackSection" class="verification-section">
-                            <div class="form-floating mb-4">
-                                <textarea id="callbackUrl" class="form-control" placeholder="giffgaff://auth/callback/" style="height: 100px;"></textarea>
+                            <div class="form-floating mb-2">
+                                <textarea id="callbackUrl" class="form-control" aria-describedby="callbackUrlExample" placeholder="giffgaff://auth/callback/" style="height: 100px;"></textarea>
                                 <label for="callbackUrl">
                                     <span class="lang-zh">回调 URL（从 Network 复制）</span>
                                     <span class="lang-en">Callback URL (from Network)</span>
                                 </label>
                             </div>
+                            <p id="callbackUrlExample" class="form-text mb-3">
+                                <span class="lang-zh">请粘贴本次授权的完整 URL，包含 <code>code</code> 和 <code>state</code>。格式示例</span>
+                                <span class="lang-en">Paste the full URL from this attempt, including <code>code</code> and <code>state</code>. Example format</span>
+                                <code class="d-block text-break">giffgaff://auth/callback/?code=EXAMPLE&amp;state=EXAMPLE</code>
+                            </p>
 
                             <div class="btn-group">
                                 <button id="processCallbackBtn" class="btn btn-primary">

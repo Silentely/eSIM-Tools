@@ -14,12 +14,22 @@
 
 ### OAuth方式登录
 
-1. 在另一个标签页登录 [giffgaff 官网](https://www.giffgaff.com)，然后切回 eSIM-Tools。
-2. 点击**开始 OAuth 登录**。在新开的**授权预备页**按 F12 或右键选择「检查」，切到**网络（Network）**面板。
-3. 保持 Network 开着，在预备页点击**继续授权**。在 Network 中选择 `callback/?code=…` 请求，从 **Headers → General → Request URL** 复制完整的 `giffgaff://auth/callback/?code=…&state=…`。也可以从 `authorize` 的 `303` 响应中复制 **Response Headers → Location**。
-4. 切回**原来的 eSIM-Tools 标签页**，将回调 URL 粘贴到输入框，点击**处理回调**。
+1. **登录官网。** 在另一个标签页登录 [giffgaff 官网](https://www.giffgaff.com)，再切回 eSIM-Tools。
+2. **打开授权预备页。** 点击「开始 OAuth 登录」。在新标签页按 F12 或右键选择「检查」，进入开发者工具的**网络（Network）**面板，选中「全部（All）」。
+3. **继续授权并复制回调。** 保持 Network 开着，再点「继续授权」。选中 `callback/?code=…`，从 **标头 → 常规 → 请求 URL**（**Headers → General → Request URL**）复制完整地址。这一行即使标红，也可以复制 URL。
 
-如果新标签页没有打开，请点击原工具页上的**打开授权预备页**。如果跳转后找不到记录，请在 Network 工具栏勾选 **Keep log / Preserve log**，确认官网已登录，再从原工具页重新开始。
+   ![授权预备页的 Edge 网络面板中，选中 callback 请求后在标头的常规部分查看请求 URL](image/giffgaff-oauth-network.png)
+
+   图中只截取了预备页右侧的 Network 面板，回调参数已替换为示例。工具栏里的「保留日志」仅在跳转后找不到记录时使用。
+
+4. **回到原工具页处理。** 切回启动 OAuth 的 eSIM-Tools 标签页，粘贴完整的 `giffgaff://auth/callback/?code=…&state=…`，再点「处理回调」。
+
+**遇到问题时**
+
+- **新标签页没打开**：点击原工具页上的「打开授权预备页」。
+- **跳转时提示「当前请求 Cookie 过多」**：打开浏览器设置里的「Cookie 与网络数据」（也可能叫「Cookie 和站点数据」），搜索 `giffgaff.com`，只删除该站点及相关子域名（例如 `id.giffgaff.com`）的 Cookie。清除后重新登录 giffgaff 官网，再回到原 eSIM-Tools 标签页点击「开始 OAuth 登录」，按预备页步骤重试。
+- **只有 `authorize` 请求**：选中状态为 `303` 的那一行，从 **响应标头（Response Headers）→ Location** 复制完整回调。
+- **跳转后没有记录**：确认官网已登录，再在 Network 工具栏打开**保留日志（Keep log / Preserve log）**，从原工具页重新发起授权。请使用这一次新生成的回调。
 
 ## 3. MFA认证
 

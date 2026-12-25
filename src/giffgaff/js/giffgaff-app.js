@@ -739,7 +739,7 @@ class GiffgaffApp {
             Logger.error('[Giffgaff] OAuth 登录失败:', error.message, error);
             uiController.showStatus(elements.oauthStatus, t('giffgaff.app.error.oauthPrepare', { message: error.message }), "error");
         } finally {
-            elements.oauthLoginBtn.innerHTML = `<i class="fas fa-sign-in-alt me-2"></i> ${tl('开始OAuth登录')}`;
+            elements.oauthLoginBtn.innerHTML = `<i class="fas fa-sign-in-alt me-2"></i> ${tl('开始 OAuth 登录')}`;
             elements.oauthLoginBtn.disabled = false;
         }
     }
