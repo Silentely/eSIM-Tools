@@ -10,10 +10,10 @@ const { withAuth } = require('./_shared/middleware');
 // 通知消息数据（可以从JSON文件或数据库读取）
 const NOTIFICATIONS = [
   {
-    id: 'fix-giffgaff-oauth',
-    message: 'giffgaff 的 OAuth 登录方式已变更，请阅读新方法后再使用',
+    id: 'giffgaff-oauth-preparation-page',
+    message: 'giffgaff OAuth 登录步骤已更新：在授权预备页先打开 Network，再点「继续授权」。复制完整回调 URL，切回原工具页粘贴并点「处理回调」。',
     type: 'info',
-    timestamp: '2026-01-22T13:50:00Z',
+    timestamp: '2026-12-25T12:10:48Z',
     active: true,
     priority: 1
   },

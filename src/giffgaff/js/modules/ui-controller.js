@@ -60,6 +60,8 @@ export class UIController {
             // OAuth相关
             oauthLoginBtn: document.getElementById('oauthLoginBtn'),
             oauthStatus: document.getElementById('oauthStatus'),
+            oauthPrepareFallback: document.getElementById('oauthPrepareFallback'),
+            oauthPrepareLink: document.getElementById('oauthPrepareLink'),
             oauthCallbackSection: document.getElementById('oauthCallbackSection'),
             callbackUrl: document.getElementById('callbackUrl'),
             processCallbackBtn: document.getElementById('processCallbackBtn'),

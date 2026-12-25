@@ -474,14 +474,14 @@ describe('Local server route coverage', () => {
     });
   });
 
-  it('applies rate limit headers to static page routes and 404 fallback', (done) => {
+  it.each(['/', '/giffgaff/oauth-prepare'])('serves %s and the 404 fallback with rate limits', (pagePath, done) => {
     const app = require('../../server.js');
     const server = http.createServer(app);
 
     server.listen(0, () => {
       const port = server.address().port;
 
-      http.get(`http://localhost:${port}/`, (res) => {
+      http.get(`http://localhost:${port}${pagePath}`, (res) => {
         res.resume();
         try {
           expect(res.statusCode).toBe(200);

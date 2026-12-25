@@ -34,24 +34,15 @@ export class OAuthHandler {
                 Logger.error(t('giffgaff.oauth.log.savePkceFailed'), e);
             }
 
-            // 构建授权URL
-            const authParams = new URLSearchParams({
-                response_type: 'code',
-                client_id: oauthConfig.clientId,
-                redirect_uri: oauthConfig.redirectUri,
-                scope: oauthConfig.scope,
+            // 预备页只需要授权请求的参数，verifier 留在当前标签页。
+            const prepareParams = new URLSearchParams({
                 state: state,
-                code_challenge: codeChallenge,
-                code_challenge_method: 'S256'
+                code_challenge: codeChallenge
             });
+            const prepareUrl = `/giffgaff/oauth-prepare#${prepareParams}`;
 
-            const authUrl = `${oauthConfig.authUrl}?${authParams.toString()}`;
-
-            Logger.log('OAuth URL:', authUrl);
-
-            // 使用超链接点击方式打开，兼容性更好且支持 noopener noreferrer
             const link = document.createElement('a');
-            link.href = authUrl;
+            link.href = prepareUrl;
             link.target = '_blank';
             link.rel = 'noopener noreferrer';
             document.body.appendChild(link);
@@ -60,7 +51,7 @@ export class OAuthHandler {
 
             return {
                 success: true,
-                message: t('giffgaff.oauth.status.windowOpened')
+                prepareUrl
             };
         } catch (error) {
             Logger.error(t('giffgaff.oauth.log.prepareFailed'), error);

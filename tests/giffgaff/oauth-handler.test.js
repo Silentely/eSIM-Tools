@@ -6,6 +6,40 @@
 
 import { oauthHandler } from '../../src/giffgaff/js/modules/oauth-handler.js';
 import { stateManager } from '../../src/giffgaff/js/modules/state-manager.js';
+import { webcrypto } from 'crypto';
+
+describe('Giffgaff OAuthHandler.startOAuthLogin', () => {
+  it('应打开预备页，仅将 state 和 challenge 传给新标签页', async () => {
+    const originalCrypto = Object.getOwnPropertyDescriptor(globalThis, 'crypto');
+    Object.defineProperty(globalThis, 'crypto', { configurable: true, value: webcrypto });
+    const openLink = jest.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    try {
+      const { prepareUrl } = await oauthHandler.startOAuthLogin();
+      const page = new URL(prepareUrl, window.location.origin);
+      const params = new URLSearchParams(page.hash.slice(1));
+      const verifier = stateManager.get('codeVerifier');
+
+      expect(page.pathname).toBe('/giffgaff/oauth-prepare');
+      expect(page.search).toBe('');
+      expect(Array.from(params.keys())).toEqual(['state', 'code_challenge']);
+      expect(params.get('state')).toMatch(/^[A-Za-z0-9_-]{22}$/);
+      expect(params.get('code_challenge')).toMatch(/^[A-Za-z0-9_-]{43}$/);
+      expect(page.href).not.toContain(verifier);
+      expect(JSON.parse(sessionStorage.getItem('gg_pkce_map'))[params.get('state')]).toBe(verifier);
+      expect(openLink.mock.contexts[0]).toMatchObject({
+        href: page.href,
+        target: '_blank',
+        rel: 'noopener noreferrer'
+      });
+    } finally {
+      openLink.mockRestore();
+      Object.defineProperty(globalThis, 'crypto', originalCrypto);
+      sessionStorage.clear();
+      stateManager.set('codeVerifier', '');
+    }
+  });
+});
 
 describe('Giffgaff OAuthHandler.processCallback', () => {
   beforeEach(() => {

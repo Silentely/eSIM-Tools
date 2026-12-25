@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex">
+    <title>giffgaff OAuth</title>
+    <link rel="icon" href="/src/assets/favicon.ico" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="/src/styles/design-system.css">
+    <script type="module" src="/src/giffgaff/js/oauth-prepare.js"></script>
+</head>
+<body>
+    <main class="container main-container py-4">
+        <h1 class="h3 mb-3">
+            <span class="lang-zh">准备 giffgaff 授权</span>
+            <span class="lang-en">Prepare giffgaff authorization</span>
+        </h1>
+
+        <section id="authorizationInstructions" hidden>
+            <ol class="mb-3">
+                <li>
+                    <span class="lang-zh">在本标签页按 F12，或右键选择「检查」，打开开发者工具的 <strong>网络（Network）</strong>面板。</span>
+                    <span class="lang-en">Press F12 or right-click and select “Inspect” in this tab, then open the <strong>Network</strong> panel.</span>
+                </li>
+                <li>
+                    <span class="lang-zh">点击下方「继续授权」，授权请求会在本标签页发出。</span>
+                    <span class="lang-en">Click “Continue to authorization” below to send the request in this tab.</span>
+                </li>
+                <li>
+                    <span class="lang-zh">在 Network 中选中 <code>callback/?code=…</code>，复制 <strong>Headers → General → Request URL</strong>。也可以从 <code>authorize</code> 的 <code>303</code> 响应中复制 <strong>Response Headers → Location</strong>。</span>
+                    <span class="lang-en">In Network, select <code>callback/?code=…</code> and copy <strong>Headers → General → Request URL</strong>. You can also copy <strong>Response Headers → Location</strong> from the <code>303</code> <code>authorize</code> response.</span>
+                </li>
+                <li>
+                    <span class="lang-zh">切回原来的 eSIM-Tools 标签页，粘贴完整回调 URL，点击「处理回调」。</span>
+                    <span class="lang-en">Return to the original eSIM-Tools tab, paste the full callback URL, then click “Process callback”.</span>
+                </li>
+            </ol>
+
+            <p>
+                <span class="lang-zh">如果跳转后找不到记录，请在 Network 工具栏勾选 <strong>Keep log / Preserve log</strong>，确认官网已登录，再从原工具页重新开始。</span>
+                <span class="lang-en">If the request is missing after navigation, enable <strong>Keep log / Preserve log</strong> in the Network toolbar, check that you are signed in to giffgaff, and restart from the original tool tab.</span>
+            </p>
+
+            <a id="continueAuthorization" class="btn btn-primary" rel="noreferrer">
+                <span class="lang-zh">继续授权</span>
+                <span class="lang-en">Continue to authorization</span>
+            </a>
+        </section>
+
+        <p id="missingAuthorization" role="alert" hidden>
+            <span class="lang-zh">缺少此次授权的参数。请回到 eSIM-Tools 标签页，重新点击「开始 OAuth 登录」。</span>
+            <span class="lang-en">This authorization request is missing its parameters. Return to the eSIM-Tools tab and click “Start OAuth login” again.</span>
+        </p>
+        <noscript>请启用 JavaScript 后重新开始 OAuth 登录。 Enable JavaScript and start OAuth login again.</noscript>
+    </main>
+</body>
+</html>

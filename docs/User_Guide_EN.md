@@ -14,20 +14,12 @@ Choose OAuth or Cookies login method (OAuth method is recommended)
 
 ### OAuth Login
 
-OAuth method requires obtaining the callback URL. For instructions on how to get it, please refer to the page instructions:
+1. Sign in on the [giffgaff website](https://www.giffgaff.com) in a separate tab, then return to eSIM-Tools.
+2. Click **Start OAuth login**. In the new **authorization preparation tab**, press F12 or right-click and choose “Inspect”, then open **Network**.
+3. Leave Network open and click **Continue to authorization** in the preparation tab. Select the `callback/?code=…` entry and copy the full `giffgaff://auth/callback/?code=…&state=…` from **Headers → General → Request URL**. You can also copy **Response Headers → Location** from the `303` `authorize` response.
+4. Return to the **original eSIM-Tools tab**, paste the callback URL, and click **Process callback**.
 
-![Get Callback URL Instructions](image/102.jpg)
-
-1. First, open the login page for the giffgaff website on a new tab: `https://www.giffgaff.com` and log in.
-2. After logging in, switch back to the **eSIM-Tools page** (i.e., this page) and open the browser developer tools: press F12 or right-click and select “Inspect” to switch to the “Console” tab.
-3. Click the “Start OAuth Login” button at the bottom; once the new window opens, switch back to this page (the eSIM-Tools page).
-4. Look for the error message in the console: “Failed to launch ‘giffgaff://auth/callback/…’”. Copy the callback URL from that line.
-
-![Get Callback URL](image/103.jpg)
-
-5. Enter the obtained callback URL into the corresponding input box on this page and click “Process Callback”
-
-![Enter Callback URL](image/104.jpg)
+If the new tab did not open, click **open the authorization preparation page** in the original tool tab. If the request is missing after navigation, enable **Keep log / Preserve log** in the Network toolbar, verify that you are signed in to giffgaff, and restart from the original tool tab.
 
 ## 3. MFA Authentication
 

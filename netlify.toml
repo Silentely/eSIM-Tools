@@ -24,6 +24,11 @@
   status = 200
 
 [[redirects]]
+  from = "/giffgaff/oauth-prepare"
+  to = "/src/giffgaff/oauth-prepare.html"
+  status = 200
+
+[[redirects]]
   # Simyo eSIM页面 - 模块化版本
   from = "/simyo"
   to = "/src/simyo/simyo_modular.html"

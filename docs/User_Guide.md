@@ -14,20 +14,12 @@
 
 ### OAuth方式登录
 
-OAuth方式需要获取回调URL，获取方式参考页面说明：
+1. 在另一个标签页登录 [giffgaff 官网](https://www.giffgaff.com)，然后切回 eSIM-Tools。
+2. 点击**开始 OAuth 登录**。在新开的**授权预备页**按 F12 或右键选择「检查」，切到**网络（Network）**面板。
+3. 保持 Network 开着，在预备页点击**继续授权**。在 Network 中选择 `callback/?code=…` 请求，从 **Headers → General → Request URL** 复制完整的 `giffgaff://auth/callback/?code=…&state=…`。也可以从 `authorize` 的 `303` 响应中复制 **Response Headers → Location**。
+4. 切回**原来的 eSIM-Tools 标签页**，将回调 URL 粘贴到输入框，点击**处理回调**。
 
-![获取回调URL说明](image/102.jpg)
-
-1. 首先请在新标签页打开giffgaff官网的登录页面：'https://www.giffgaff.com' 进行登录
-2. 登录完成后，切换回**eSIM-Tools 工具页面**（即本页面），打开浏览器开发者工具：按 F12 或右键选择"检查"切换到"控制台"（Console）标签页
-3. 点击下方"开始OAuth登录"按钮，新窗口打开后切换回本页面（eSIM-Tools 工具页面）
-4. 在控制台中查找错误信息：Failed to launch 'giffgaff://auth/callback/...'，复制该行中的回调URL
-
-![获取回调URL](image/103.jpg)
-
-5. 将获取到的回调URL输入到本页面相应的输入框中，点击"处理回调"
-
-![输入回调URL](image/104.jpg)
+如果新标签页没有打开，请点击原工具页上的**打开授权预备页**。如果跳转后找不到记录，请在 Network 工具栏勾选 **Keep log / Preserve log**，确认官网已登录，再从原工具页重新开始。
 
 ## 3. MFA认证
 

@@ -621,6 +621,10 @@ app.get('/giffgaff', staticPageLimiter, (req, res) => {
     res.sendFile(resolvePageFile('src/giffgaff/giffgaff_modular.html'));
 });
 
+app.get('/giffgaff/oauth-prepare', staticPageLimiter, (req, res) => {
+    res.sendFile(resolvePageFile('src/giffgaff/oauth-prepare.html'));
+});
+
 app.get('/simyo', staticPageLimiter, (req, res) => {
     res.sendFile(resolvePageFile('src/simyo/simyo_modular.html'));
 });

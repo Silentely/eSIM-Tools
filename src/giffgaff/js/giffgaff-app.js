@@ -729,8 +729,9 @@ class GiffgaffApp {
             uiController.showStatus(elements.oauthStatus, t('giffgaff.app.status.oauthPreparing'), "success");
 
             Logger.log('[Giffgaff] 调用 oauthHandler.startOAuthLogin()...');
-            const result = await oauthHandler.startOAuthLogin();
-            Logger.log('[Giffgaff] OAuth 登录启动成功:', result);
+            const { prepareUrl } = await oauthHandler.startOAuthLogin();
+            elements.oauthPrepareLink.href = prepareUrl;
+            elements.oauthPrepareFallback.hidden = false;
 
             elements.oauthCallbackSection.classList.add('active');
             uiController.showStatus(elements.oauthStatus, t('giffgaff.app.status.oauthOpened'), "success");
