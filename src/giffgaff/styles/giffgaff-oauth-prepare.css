@@ -449,6 +449,186 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
   margin-top: 5px;
 }
 
+/* 第 2 步内折叠式网络面板截图示例 */
+.prepare-shot {
+  margin-top: 9px;
+  border: 1px solid var(--prepare-border);
+  border-radius: 8px;
+  background: var(--prepare-surface);
+  overflow: hidden;
+}
+
+.prepare-shot-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 11px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--prepare-ink-secondary);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.prepare-shot-summary::-webkit-details-marker {
+  display: none;
+}
+
+.prepare-shot-summary:hover {
+  color: var(--prepare-ink);
+  background: var(--prepare-code-bg);
+}
+
+.prepare-shot-summary-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.prepare-shot-summary-label svg {
+  flex-shrink: 0;
+  color: var(--prepare-accent-blue);
+}
+
+.prepare-shot[open] .prepare-chevron {
+  transform: rotate(180deg);
+}
+
+.prepare-shot-body {
+  margin: 0;
+  padding: 9px 10px 10px;
+  border-top: 1px solid var(--prepare-border);
+  background: var(--prepare-surface-subtle);
+}
+
+.prepare-shot-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--prepare-border);
+  border-radius: 7px;
+  background: var(--prepare-surface);
+  overflow: hidden;
+  cursor: zoom-in;
+  text-align: inherit;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.prepare-shot-trigger:hover {
+  border-color: var(--prepare-border-strong);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.prepare-shot-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.prepare-shot-zoom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--prepare-ink-secondary);
+  background: var(--prepare-surface);
+  border-top: 1px solid var(--prepare-border);
+}
+
+.prepare-shot-caption {
+  margin: 7px 0 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--prepare-ink-muted);
+}
+
+/* 原生大图灯箱 */
+.prepare-lightbox {
+  width: min(92vw, 760px);
+  max-height: 90vh;
+  padding: 0;
+  border: 1px solid var(--prepare-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--prepare-surface);
+  color: var(--prepare-ink);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+  overflow: hidden;
+}
+
+.prepare-lightbox::backdrop {
+  background: rgba(15, 13, 10, 0.64);
+  backdrop-filter: blur(2px);
+}
+
+.prepare-lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--prepare-border);
+}
+
+.prepare-lightbox-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--prepare-ink);
+}
+
+.prepare-lightbox-close {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--prepare-border);
+  background: var(--prepare-surface-subtle);
+  color: var(--prepare-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.prepare-lightbox-close:hover {
+  background: var(--prepare-code-bg);
+  border-color: var(--prepare-border-strong);
+}
+
+.prepare-lightbox-body {
+  padding: 12px 14px 14px;
+  overflow: auto;
+  max-height: calc(90vh - 58px);
+}
+
+.prepare-lightbox-img {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid var(--prepare-border);
+  background: #ffffff;
+}
+
+.prepare-lightbox-caption {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--prepare-ink-secondary);
+}
+
 /* 行内代码与按键 */
 .prepare-card code,
 .prepare-card kbd {
@@ -606,13 +786,16 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
 .prepare-cta:focus-visible,
 .prepare-guide-link:focus-visible,
 .prepare-lang-btn:focus-visible,
-.prepare-alert-btn:focus-visible {
+.prepare-alert-btn:focus-visible,
+.prepare-shot-trigger:focus-visible,
+.prepare-lightbox-close:focus-visible {
   outline: 2px solid var(--ring-outline);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px var(--ring-color);
 }
 
-.prepare-troubleshoot-summary:focus-visible {
+.prepare-troubleshoot-summary:focus-visible,
+.prepare-shot-summary:focus-visible {
   outline: 2px solid var(--ring-outline);
   outline-offset: -3px;
 }
@@ -682,6 +865,9 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
   .prepare-cta,
   .prepare-guide-link,
   .prepare-troubleshoot-summary,
+  .prepare-shot-summary,
+  .prepare-shot-trigger,
+  .prepare-lightbox-close,
   .prepare-chevron,
   .prepare-alert-btn {
     transition: none !important;

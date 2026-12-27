@@ -116,6 +116,42 @@
                                     <span class="lang-en">A red row is normal here; you can still copy its Request URL</span>
                                 </span>
                             </p>
+                            <details class="prepare-shot">
+                                <summary class="prepare-shot-summary">
+                                    <span class="prepare-shot-summary-label">
+                                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="2" y="3" width="12" height="10" rx="1.5"/>
+                                            <circle cx="5.5" cy="6.5" r="1"/>
+                                            <path d="M14 10.5l-3-3-4.5 4.5"/>
+                                        </svg>
+                                        <span class="lang-zh">查看网络面板截图示例</span>
+                                        <span class="lang-en">View Network panel screenshot</span>
+                                    </span>
+                                    <svg class="prepare-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M4 6l4 4 4-4"/>
+                                    </svg>
+                                </summary>
+                                <figure class="prepare-shot-body">
+                                    <button type="button" id="openShotModal" class="prepare-shot-trigger" aria-label="点击放大查看网络面板截图示例">
+                                        <picture>
+                                            <source srcset="/src/assets/images/giffgaff-oauth-network.webp" type="image/webp">
+                                            <img class="prepare-shot-img" src="/src/assets/images/giffgaff-oauth-network.png" width="894" height="827" loading="lazy" decoding="async" alt="网络面板中选中 callback 请求并在标头常规中复制请求 URL 的示例截图">
+                                        </picture>
+                                        <span class="prepare-shot-zoom">
+                                            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <circle cx="7" cy="7" r="4.5"/>
+                                                <path d="M10.5 10.5L14 14M7 5v4M5 7h4"/>
+                                            </svg>
+                                            <span class="lang-zh">点击查看大图</span>
+                                            <span class="lang-en">Click to enlarge</span>
+                                        </span>
+                                    </button>
+                                    <figcaption class="prepare-shot-caption">
+                                        <span class="lang-zh">仅跳转后看不到记录时才需勾选「保留日志」；图中参数为示例。</span>
+                                        <span class="lang-en">Only enable "Preserve log" if entries clear after redirect; values shown are examples.</span>
+                                    </figcaption>
+                                </figure>
+                            </details>
                         </div>
                     </li>
 
@@ -189,6 +225,30 @@
 
             <noscript class="prepare-noscript">请启用 JavaScript 后重新开始官网授权登录。 Enable JavaScript and restart sign-in.</noscript>
         </article>
+
+        <dialog id="shotLightbox" class="prepare-lightbox" aria-labelledby="shotLightboxTitle">
+            <div class="prepare-lightbox-head">
+                <h2 id="shotLightboxTitle" class="prepare-lightbox-title">
+                    <span class="lang-zh">网络面板截图示例</span>
+                    <span class="lang-en">Network panel example</span>
+                </h2>
+                <button type="button" id="closeShotModal" class="prepare-lightbox-close" aria-label="关闭大图">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                        <path d="M4 4l8 8M12 4l-8 8"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="prepare-lightbox-body">
+                <picture>
+                    <source srcset="/src/assets/images/giffgaff-oauth-network.webp" type="image/webp">
+                    <img class="prepare-lightbox-img" src="/src/assets/images/giffgaff-oauth-network.png" width="894" height="827" loading="lazy" decoding="async" alt="网络面板中选中 callback 请求并在标头常规中复制请求 URL 的示例截图">
+                </picture>
+                <p class="prepare-lightbox-caption">
+                    <span class="lang-zh">选中红字 <code>callback/?code=…</code>，在右侧「标头 → 常规 → 请求 URL」复制完整链接。</span>
+                    <span class="lang-en">Select the red <code>callback/?code=…</code> row and copy the full URL from "Headers → General → Request URL".</span>
+                </p>
+            </div>
+        </dialog>
     </main>
 </body>
 </html>
