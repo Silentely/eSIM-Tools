@@ -67,37 +67,27 @@ export function showToast(message, type = 'success') {
 
 /**
  * 打开帮助对话框
- * 使用 DOM + textContent，避免 i18n 文案经 innerHTML 注入
+ * 使用 DOM + textContent，避免 i18n 文案经 innerHTML 注入；支持暗色模式与 Esc 关闭
  */
 export function openHelp() {
+    const existing = document.querySelector('[data-help-overlay="simyo-help"]');
+    if (existing) return;
+
+    const triggerEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
     const overlay = document.createElement('div');
     overlay.dataset.helpOverlay = 'simyo-help';
-    overlay.style.cssText = [
-        'position: fixed',
-        'top: 0',
-        'left: 0',
-        'width: 100%',
-        'height: 100%',
-        'background: rgba(0,0,0,0.7)',
-        'z-index: 1000',
-        'display: flex',
-        'align-items: center',
-        'justify-content: center',
-        'padding: 20px'
-    ].join('; ');
+    overlay.className = 'simyo-help-overlay';
 
     const card = document.createElement('div');
-    card.style.cssText = [
-        'max-width: 600px',
-        'margin: 20px auto',
-        'padding: 20px',
-        'background: white',
-        'border-radius: 12px',
-        'box-shadow: 0 4px 20px rgba(0,0,0,0.1)'
-    ].join('; ');
+    card.className = 'simyo-help-card';
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-modal', 'true');
+    card.setAttribute('aria-labelledby', 'simyoHelpTitle');
 
     const title = document.createElement('h3');
-    title.style.cssText = 'color: #ff6b00; margin-bottom: 20px;';
+    title.id = 'simyoHelpTitle';
+    title.className = 'simyo-help-title';
     const titleIcon = document.createElement('i');
     titleIcon.className = 'fas fa-question-circle';
     titleIcon.setAttribute('aria-hidden', 'true');
@@ -113,8 +103,10 @@ export function openHelp() {
     card.appendChild(title);
     sections.forEach(([headingKey, contentKey]) => {
         const h5 = document.createElement('h5');
+        h5.className = 'simyo-help-heading';
         h5.textContent = t(headingKey);
         const p = document.createElement('p');
+        p.className = 'simyo-help-text';
         p.textContent = t(contentKey);
         card.appendChild(h5);
         card.appendChild(p);
@@ -123,24 +115,34 @@ export function openHelp() {
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.dataset.action = 'close-help';
-    closeBtn.style.cssText = [
-        'margin-top: 20px',
-        'padding: 10px 20px',
-        'background: #ff6b00',
-        'color: white',
-        'border: none',
-        'border-radius: 8px',
-        'cursor: pointer'
-    ].join('; ');
+    closeBtn.className = 'simyo-help-close';
     closeBtn.textContent = t('simyo.help.close');
-    closeBtn.addEventListener('click', () => overlay.remove());
+
+    const close = () => {
+        document.removeEventListener('keydown', onKeyDown);
+        overlay.remove();
+        if (triggerEl && typeof triggerEl.focus === 'function' && triggerEl.isConnected) {
+            triggerEl.focus();
+        }
+    };
+
+    const onKeyDown = (e) => {
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            close();
+        }
+    };
+
+    closeBtn.addEventListener('click', close);
     card.appendChild(closeBtn);
 
     overlay.appendChild(card);
     overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) overlay.remove();
+        if (e.target === overlay) close();
     });
+    document.addEventListener('keydown', onKeyDown);
     document.body.appendChild(overlay);
+    closeBtn.focus();
 }
 
 /**

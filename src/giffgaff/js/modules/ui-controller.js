@@ -22,9 +22,12 @@ export class UIController {
      */
     initStats() {
         fetchStats().then((stats) => {
-            if (!stats.ok || !stats.configured) return;
+            if (!stats || !stats.ok || !stats.configured) return;
+            if (typeof stats.giffgaff !== 'number' || !isFinite(stats.giffgaff) || stats.giffgaff < 0) return;
+            const badge = document.getElementById('statsBadge');
             const elZh = document.getElementById('toolStatsCount');
             const elEn = document.getElementById('toolStatsCountEn');
+            if (badge) badge.hidden = false;
             if (elZh) animateCount(elZh, stats.giffgaff);
             if (elEn) animateCount(elEn, stats.giffgaff);
         }).catch((err) => {
@@ -50,7 +53,6 @@ export class UIController {
             statusActivationCode: document.getElementById('statusActivationCode'),
             statusLpaString: document.getElementById('statusLpaString'),
             clearSessionBtn: document.getElementById('clearSessionBtn'),
-            modeBadge: document.getElementById('modeBadge'),
 
             // Step 1 - 登录方式选择
             loginMethodStatus: document.getElementById('loginMethodStatus'),
@@ -261,11 +263,6 @@ export class UIController {
                 this.elements.statusMode.textContent = tl('标准流程');
                 this.elements.statusMode.className = 'status-value connected';
             }
-        }
-
-        if (this.elements.modeBadge) {
-            this.elements.modeBadge.style.display =
-                state.isDeviceChange && !state.directFetchMode ? 'inline-flex' : 'none';
         }
 
         // Access Token
@@ -722,12 +719,16 @@ export class UIController {
             status.className = 'status';
         });
 
-        // 清除会员信息和eSIM信息等动态内容区
+        // 清除会员信息和eSIM信息等动态内容区（保留 #qrcode / #esimInfo 节点引用避免重跑失效）
+        this._qrGeneration += 1;
         if (this.elements.memberInfo) this.elements.memberInfo.innerHTML = '';
         const esimInfoDisplay = document.getElementById('esimInfoDisplay');
         if (esimInfoDisplay) esimInfoDisplay.style.display = 'none';
-        const resultContainer = this.elements.resultContainer;
-        if (resultContainer) resultContainer.innerHTML = '';
+        if (this.elements.qrcode) this.elements.qrcode.innerHTML = '';
+        if (this.elements.esimInfo) this.elements.esimInfo.innerHTML = '';
+        if (this.elements.resultContainer) {
+            this.elements.resultContainer.classList.remove('active');
+        }
 
         // 重置按钮状态
         document.querySelectorAll('button').forEach(btn => {

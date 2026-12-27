@@ -41,6 +41,13 @@ body {
 .logo-container {
     display: flex;
     align-items: center;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.logo-container:hover .app-title {
+    opacity: 0.88;
 }
 
 .app-icon {
@@ -203,6 +210,11 @@ textarea:focus, input:focus {
     background: rgba(255, 255, 255, 1);
 }
 
+.step-prompt {
+    font-size: 17px;
+    color: #212529;
+}
+
 /* 焦点样式 */
 a:focus-visible,
 button:focus-visible,
@@ -345,6 +357,25 @@ textarea:focus-visible {
     input:focus {
         background: rgba(36, 36, 36, 1);
         box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.18);
+    }
+
+    .step-prompt {
+        color: #e9ecef;
+    }
+
+    .form-floating > .form-control,
+    .form-floating > .form-control:focus {
+        background-color: rgba(30, 30, 30, 0.92);
+        color: #f1f5f9;
+        border-color: rgba(255, 107, 0, 0.35);
+    }
+
+    .form-floating > label {
+        color: #cbd5e1;
+    }
+
+    .form-floating > label::after {
+        background-color: transparent !important;
     }
 
     .text-dark {

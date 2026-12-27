@@ -265,8 +265,15 @@
     margin-top: 6px;
 }
 
+.service-time-countdown {
+    color: #dc2626;
+}
+
 /* 服务时间：暗色模式 */
 @media (prefers-color-scheme: dark) {
+    .service-time-countdown {
+        color: #f87171;
+    }
     .service-time-grid {
         background: linear-gradient(135deg, #2a2418 0%, #1f1b14 100%);
         border-color: rgba(255, 193, 7, 0.22);

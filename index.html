@@ -739,6 +739,7 @@
                 background: color-mix(in oklab, var(--accent-warn) 14%, transparent);
             }
         }
+        [hidden]{ display: none !important; }
     </style>
 
     <!-- Google tag (gtag.js) 延迟加载 -->
@@ -761,7 +762,7 @@
                     <i class="fas fa-coffee" aria-hidden="true"></i> <span>Buy Me a Coffee</span>
                 </a>
             </div>
-            <div class="stats-overview reveal" id="statsOverview" role="group" aria-label="服务统计">
+            <div class="stats-overview reveal" id="statsOverview" role="group" aria-label="服务统计" hidden>
                 <div class="stat-badge" aria-live="off">
                     <i class="fas fa-chart-line" aria-hidden="true"></i>
                     <span id="totalStatsLabel">已累计成功交付 <strong id="totalCount" class="stat-number">--</strong> 次 eSIM</span>
@@ -775,20 +776,20 @@
                 <div class="tool-icon" aria-hidden="true">
                     <i class="fas fa-mobile-alt"></i>
                 </div>
-                <div class="tool-stat-badge" aria-live="off">
+                <div class="tool-stat-badge" id="giffgaffStatBadge" aria-live="off" hidden>
                     <i class="fas fa-bolt" aria-hidden="true"></i>
                     <span id="giffgaffStatsLabel">已成功获取 <strong id="giffgaffCount" class="stat-number">--</strong> 次</span>
                 </div>
                 <h2 id="giffgaff-title" class="tool-title"><span class="tool-title-text">Giffgaff eSIM 工具</span></h2>
                 <p id="giffgaff-desc" class="tool-description">
-                    <span class="tool-description-text">完整的 Giffgaff eSIM 转换与管理，支持 OAuth 认证、MFA 验证与 GraphQL API 调用</span>
+                    <span class="tool-description-text">已有 Giffgaff 号码转 eSIM、更换设备或已付 £10 直取二维码</span>
                 </p>
                 <ul class="tool-features">
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>OAuth 2.0 PKCE 认证</span></li>
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>邮件验证码与 MFA 支持</span></li>
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>GraphQL API 集成</span></li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>官方 OAuth 安全登录</span></li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>邮件 / 短信验证码验证</span></li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>支持转 eSIM 与换设备</span></li>
                     <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>自动生成 eSIM 二维码</span></li>
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>完善的错误处理</span></li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>支持复制 LPA 手动安装</span></li>
                 </ul>
                 <a href="/giffgaff" class="tool-btn" aria-describedby="giffgaff-desc">
                     <i class="fas fa-arrow-right" aria-hidden="true"></i><span>使用 Giffgaff 工具</span>
@@ -800,18 +801,18 @@
                 <div class="tool-icon" aria-hidden="true">
                     <i class="fas fa-sim-card"></i>
                 </div>
-                                <div class="tool-stat-badge">
+                <div class="tool-stat-badge" id="simyoStatBadge" aria-live="off" hidden>
                     <i class="fas fa-bolt" aria-hidden="true"></i>
                     <span id="simyoStatsLabel">已成功获取 <strong id="simyoCount" class="stat-number">--</strong> 次</span>
                 </div>
                 <h2 id="simyo-title" class="tool-title"><span class="tool-title-text">Simyo eSIM 工具</span></h2>
                 <p id="simyo-desc" class="tool-description">
-                    <span class="tool-description-text">专为 Simyo NL 用户的 eSIM 管理，支持设备更换与短信验证码处理</span>
+                    <span class="tool-description-text">已有 Simyo NL 号码办理设备更换、邮箱验证与生成二维码</span>
                 </p>
                 <ul class="tool-features">
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>简单快捷的登录验证</span></li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>账号密码与登录 MFA 验证</span></li>
                     <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>设备更换完整流程</span></li>
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>短信验证码支持</span></li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>邮箱验证码确认换机</span></li>
                     <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>一键生成二维码</span></li>
                     <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>安装确认功能</span></li>
                 </ul>
@@ -858,9 +859,9 @@
                     <h3>Simyo eSIM 管理流程</h3>
                     <ol class="tutorial-steps">
                         <li>点击「使用 Simyo 工具」进入工具页面</li>
-                        <li>使用 Simyo 账号完成登录验证</li>
-                        <li>选择设备更换或 eSIM 激活</li>
-                        <li>通过 SMS 短信或 iDEAL 支付验证身份</li>
+                        <li>使用 Simyo 手机号和密码登录（如开启登录 MFA，按提示输入短信或邮箱验证码）</li>
+                        <li>获取现有 eSIM，或在页面内申请设备更换</li>
+                        <li>通过注册邮箱收到的 6 位验证码确认设备更换</li>
                         <li>确认新设备并生成 eSIM 配置</li>
                     </ol>
                     <p class="tutorial-note"><i class="fas fa-info-circle" aria-hidden="true"></i> 本工具支持生成 eSIM QR 码，简化激活流程</p>
@@ -964,8 +965,8 @@
             <h2 id="faq-title" class="section-title"><i class="fas fa-question-circle" aria-hidden="true"></i> <span class="faq-title-text">常见问题</span></h2>
             <div class="faq-list">
                 <details class="faq-item">
-                    <summary>无法接收 SMS 短信验证码怎么办？</summary>
-                    <p>对于 Simyo 用户，可以选择 iDEAL 支付方式作为替代验证方案。如果仍然无法接收短信，请检查手机号码是否正确，或联系运营商确认短信服务状态。</p>
+                    <summary>Simyo 无法接收验证码怎么办？</summary>
+                    <p>Simyo 设备更换验证码发送至注册邮箱（请同时检查垃圾箱）；登录 MFA 可能通过短信或邮箱发送。如仍未收到，请确认账号绑定信息或联系运营商。</p>
                 </details>
                 <details class="faq-item">
                     <summary>eSIM 激活需要多长时间？</summary>

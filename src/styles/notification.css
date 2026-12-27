@@ -2,7 +2,7 @@
 
 .notification-container {
   position: fixed;
-  top: max(16px, calc(env(safe-area-inset-top, 0px) + 12px));
+  bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 12px));
   right: max(16px, calc(env(safe-area-inset-right, 0px) + 12px));
   z-index: 10000;
   display: flex;
@@ -106,7 +106,8 @@
 /* 响应式 + 安全区 */
 @media (max-width: 768px) {
   .notification-container {
-    top: max(10px, calc(env(safe-area-inset-top, 0px) + 8px));
+    top: auto;
+    bottom: max(10px, calc(env(safe-area-inset-bottom, 0px) + 8px));
     right: max(10px, calc(env(safe-area-inset-right, 0px) + 8px));
     left: max(10px, calc(env(safe-area-inset-left, 0px) + 8px));
     max-width: none;
@@ -114,7 +115,7 @@
 
   .notification {
     padding: 14px 16px;
-    transform: translateY(calc(-100% - 16px));
+    transform: translateY(calc(100% + 16px));
   }
 
   .notification.show {
@@ -122,7 +123,7 @@
   }
 
   .notification.hide {
-    transform: translateY(calc(-100% - 16px));
+    transform: translateY(calc(100% + 16px));
   }
 
   .notification-message {

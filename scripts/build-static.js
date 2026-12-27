@@ -178,11 +178,7 @@ async function verifyDistSecurity(targetDir = distDir) {
 }
 
 async function transpileDistJs() {
-  const jsDir = path.join(distDir, 'src/js');
-  if (!fs.existsSync(jsDir)) {
-    return;
-  }
-
+  const jsDirs = ['src/js', 'src/giffgaff/js', 'src/simyo/js'];
   const version = getBuildVersion();
 
   async function walkAndTranspile(dir) {
@@ -218,7 +214,12 @@ async function transpileDistJs() {
     }
   }
 
-  await walkAndTranspile(jsDir);
+  for (const relDir of jsDirs) {
+    const absDir = path.join(distDir, relDir);
+    if (fs.existsSync(absDir)) {
+      await walkAndTranspile(absDir);
+    }
+  }
 }
 
 async function writeBuildMetadata() {

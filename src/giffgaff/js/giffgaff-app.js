@@ -21,7 +21,7 @@ import {
     isActiveSim
 } from './modules/utils.js';
 import { getClosestElement } from '../../js/modules/utils.js';
-import { t, tl } from '../../js/modules/i18n.js';
+import { t, tl, onLocaleChange } from '../../js/modules/i18n.js';
 import { isMobileBrowser, showMobileWarning } from '../../js/modules/browser-utils.js';
 import captchaManager from '../../js/modules/captcha-manager.js';
 import Logger from '../../js/modules/logger.js';
@@ -239,6 +239,12 @@ class GiffgaffApp {
         });
 
         this.initialized = true;
+        if (typeof onLocaleChange === 'function') {
+            onLocaleChange(() => {
+                this.checkServiceTime();
+                uiController.updateStatusPanel();
+            });
+        }
         Logger.log(t('giffgaff.app.console.initDone'));
     }
 
@@ -1486,7 +1492,7 @@ class GiffgaffApp {
             timeParts.push(`${seconds}${tl('秒').replace('{count}', '')}`);
         }
 
-        return `<br><strong style="color: #dc2626;">⏰ ${tl('距离开放还有')}${timeParts.join(' ')}</strong>`;
+        return `<br><strong class="service-time-countdown">⏰ ${tl('距离开放还有')}${timeParts.join(' ')}</strong>`;
     }
 
     /**

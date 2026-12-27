@@ -82,16 +82,25 @@ export async function initHomeStats() {
   const stats = await fetchStats();
   currentStats = stats;
 
-  // 如果后端未配置 Upstash 或完全故障，保持默认优雅占位状态，不强行显示 "0 次" 造成无人使用的误解
-  if (!stats.ok || !stats.configured) {
-    const totalEl = document.getElementById('totalCount');
-    const giffgaffEl = document.getElementById('giffgaffCount');
-    const simyoEl = document.getElementById('simyoCount');
-    if (totalEl) totalEl.textContent = '--';
-    if (giffgaffEl) giffgaffEl.textContent = '--';
-    if (simyoEl) simyoEl.textContent = '--';
+  // 如果后端未配置 Upstash 或完全故障，保持统计徽章隐藏，不向用户展示 "--" 占位符
+  const overviewEl = document.getElementById('statsOverview');
+  const giffgaffBadgeEl = document.getElementById('giffgaffStatBadge');
+  const simyoBadgeEl = document.getElementById('simyoStatBadge');
+
+  if (!stats || !stats.ok || !stats.configured) {
+    if (overviewEl) overviewEl.hidden = true;
+    if (giffgaffBadgeEl) giffgaffBadgeEl.hidden = true;
+    if (simyoBadgeEl) simyoBadgeEl.hidden = true;
     return;
   }
+
+  const validTotal = typeof stats.total === 'number' && isFinite(stats.total) && stats.total >= 0;
+  const validGiffgaff = typeof stats.giffgaff === 'number' && isFinite(stats.giffgaff) && stats.giffgaff >= 0;
+  const validSimyo = typeof stats.simyo === 'number' && isFinite(stats.simyo) && stats.simyo >= 0;
+
+  if (overviewEl) overviewEl.hidden = !validTotal;
+  if (giffgaffBadgeEl) giffgaffBadgeEl.hidden = !validGiffgaff;
+  if (simyoBadgeEl) simyoBadgeEl.hidden = !validSimyo;
 
   // 4. 执行数字平滑递增动画
   clearAnimators();
@@ -99,7 +108,7 @@ export async function initHomeStats() {
   const giffgaffNumberEl = document.getElementById('giffgaffCount');
   const simyoNumberEl = document.getElementById('simyoCount');
 
-  if (totalNumberEl) {
+  if (totalNumberEl && validTotal) {
     const cancel = animateCount(totalNumberEl, stats.total);
     activeAnimators.add(cancel);
   }

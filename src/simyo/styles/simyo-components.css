@@ -221,20 +221,6 @@
     gap: 8px;
 }
 
-.mode-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #7c2d12;
-    background: linear-gradient(135deg, #ffedd5, #fed7aa);
-    border: 1px solid #fdba74;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-}
-
 .status-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -376,8 +362,133 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
     text-align: center;
+}
+
+.promo-eligibility-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 6px;
+}
+
+.status-summary::-webkit-details-marker {
+    display: none;
+}
+
+.status-summary .status-chevron {
+    color: #6c757d;
+    transition: transform var(--transition-fast, 160ms ease);
+}
+
+.status-details[open] .status-chevron {
+    transform: rotate(180deg);
+}
+
+@media (prefers-color-scheme: dark) {
+    .status-summary .status-chevron {
+        color: #cbd5e1 !important;
+    }
+}
+
+/* ===== 帮助弹窗（浅/深色自适应） ===== */
+.simyo-help-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.simyo-help-card {
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 24px;
+    background: #ffffff;
+    color: #212529;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.simyo-help-title {
+    color: #ff6b00;
+    margin: 0 0 18px;
+    font-size: 1.3rem;
+}
+
+.simyo-help-heading {
+    margin: 14px 0 6px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #212529;
+}
+
+.simyo-help-text {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: #374151;
+    white-space: pre-line;
+}
+
+.simyo-help-close {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #ff6b00;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+    .app-header .lang-switch {
+        background: rgba(255, 255, 255, 0.14);
+        border-color: rgba(255, 255, 255, 0.28);
+        color: #f8fafc;
+    }
+
+    .app-header .lang-switch:hover {
+        background: rgba(255, 255, 255, 0.22);
+    }
+
+    .status-panel {
+        background: linear-gradient(135deg, rgba(42, 31, 22, 0.95) 0%, rgba(32, 24, 18, 0.95) 100%);
+        border-color: rgba(255, 107, 0, 0.22);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .status-panel h3 {
+        color: #e9ecef;
+    }
+
+    .simyo-help-card {
+        background: #1f1f23;
+        color: #f1f5f9;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .simyo-help-heading {
+        color: #f8fafc;
+    }
+
+    .simyo-help-text {
+        color: #cbd5e1;
+    }
 }
 
 .promo-icon {

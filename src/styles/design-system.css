@@ -129,7 +129,7 @@
     --surface-glass: rgba(30, 30, 30, 0.8);
     --border-color: rgba(255,255,255,0.1);
     --primary-dark: #3d8bfd; /* Lighter blue for dark mode visibility */
-    
+
     --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
     --shadow-md: 0 4px 18px rgba(0,0,0,0.3);
     --shadow-lg: 0 8px 28px rgba(0,0,0,0.4);
@@ -542,7 +542,7 @@ html[data-page-hidden="true"] .step.active .step-number {
     justify-content: space-between;
     gap: 12px;
   }
-  
+
   .sticky-bottom-actions .btn {
     flex: 1;
   }
@@ -675,4 +675,30 @@ a.btn-base:focus-visible, a.btn-primary-gradient:focus-visible {
 .toast-content i {
     color: var(--toast-accent, #4cc9f0);
     font-size: 18px;
+}
+
+/* 统一状态面板折叠标题底边距归零（避免折叠态下方多出一截空白） */
+.status-panel details > summary h3 {
+    margin-bottom: 0;
+}
+
+.status-panel details[open] > summary h3 {
+    margin-bottom: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    footer[data-component="app-footer"] {
+        border-top-color: rgba(255, 255, 255, 0.1) !important;
+        color: #94a3b8 !important;
+    }
+    footer[data-component="app-footer"] a {
+        color: #94a3b8 !important;
+    }
+    footer[data-component="app-footer"] a:hover {
+        color: #f1f5f9 !important;
+    }
 }

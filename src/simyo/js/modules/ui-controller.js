@@ -21,9 +21,12 @@ export class UIController {
      */
     initStats() {
         fetchStats().then((stats) => {
-            if (!stats.ok || !stats.configured) return;
+            if (!stats || !stats.ok || !stats.configured) return;
+            if (typeof stats.simyo !== 'number' || !isFinite(stats.simyo) || stats.simyo < 0) return;
+            const badge = document.getElementById('statsBadge');
             const elZh = document.getElementById('toolStatsCount');
             const elEn = document.getElementById('toolStatsCountEn');
+            if (badge) badge.hidden = false;
             if (elZh) animateCount(elZh, stats.simyo);
             if (elEn) animateCount(elEn, stats.simyo);
         }).catch((err) => {
@@ -58,7 +61,6 @@ export class UIController {
             statusActivationCode: document.getElementById('statusActivationCode'),
             statusLpaString: document.getElementById('statusLpaString'),
             clearSessionBtn: document.getElementById('clearSessionBtn'),
-            modeBadge: document.getElementById('modeBadge'),
 
             // Step 1 - Login
             phoneNumber: document.getElementById('phoneNumber'),
@@ -265,10 +267,6 @@ export class UIController {
                 this.elements.statusMode.textContent = tl('标准流程');
                 this.elements.statusMode.className = 'status-value connected';
             }
-        }
-
-        if (this.elements.modeBadge) {
-            this.elements.modeBadge.style.display = state.isDeviceChange ? 'inline-flex' : 'none';
         }
 
         // Session Token（MFA 待验证时仅临时会话，不显示为已登录）

@@ -11,7 +11,7 @@
     --light: #f8f9fa;
     --dark: #212529;
     --gray: #6c757d;
-    
+
     /* 服务时间样式变量 */
     --st-gap: 20px;
     --st-radius: 16px;
@@ -78,6 +78,11 @@ textarea:focus, input:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.2);
     background: rgba(255, 255, 255, 1);
+}
+
+.step-prompt {
+    font-size: 17px;
+    color: #212529;
 }
 
 /* 卡片样式（恢复原上浮效果） */
@@ -196,6 +201,26 @@ textarea:focus, input:focus {
         background: rgba(36, 36, 36, 1);
         border-color: var(--primary);
         box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.15);
+    }
+
+    .step-prompt {
+        color: #e9ecef;
+    }
+
+    .form-floating > .form-control,
+    .form-floating > .form-control:focus,
+    .form-select {
+        background-color: rgba(30, 30, 30, 0.92);
+        color: #f1f5f9;
+        border-color: rgba(255, 204, 0, 0.35);
+    }
+
+    .form-floating > label {
+        color: #cbd5e1;
+    }
+
+    .form-floating > label::after {
+        background-color: transparent !important;
     }
 
     .card {

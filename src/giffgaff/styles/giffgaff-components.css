@@ -20,6 +20,13 @@
 .logo-container {
     display: flex;
     align-items: center;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.logo-container:hover .app-title {
+    opacity: 0.88;
 }
 
 .app-icon {
@@ -381,21 +388,7 @@
     font-weight: 500;
 }
 
-/* ===== 模式徽标 ===== */
-.mode-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #7c2d12;
-    background: linear-gradient(135deg, #fff7d6, #ffe9a6);
-    border: 1px solid #ffd24d;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-}
-
+/* ===== 模式徽标（已移除页面展示） ===== */
 /* ===== 新用户提示 ===== */
 .new-user-notice {
     background: linear-gradient(135deg, #fef2f2, #fce7e7);
@@ -437,8 +430,41 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
     text-align: center;
+}
+
+.promo-eligibility-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(33, 37, 41, 0.12);
+    border: 1px solid rgba(33, 37, 41, 0.2);
+    color: #212529;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 6px;
+}
+
+.status-summary::-webkit-details-marker {
+    display: none;
+}
+
+.status-summary .status-chevron {
+    color: #6c757d;
+    transition: transform var(--transition-fast, 160ms ease);
+}
+
+.status-details[open] .status-chevron {
+    transform: rotate(180deg);
+}
+
+@media (prefers-color-scheme: dark) {
+    .status-summary .status-chevron {
+        color: #cbd5e1 !important;
+    }
 }
 
 .promo-icon {
@@ -712,6 +738,16 @@
 
     .promo-banner {
         box-shadow: 0 4px 18px rgba(255, 204, 0, 0.18);
+    }
+
+    .app-header .lang-switch {
+        background: rgba(255, 255, 255, 0.14);
+        border-color: rgba(255, 255, 255, 0.28);
+        color: #f8fafc;
+    }
+
+    .app-header .lang-switch:hover {
+        background: rgba(255, 255, 255, 0.22);
     }
 
     .login-btn {
