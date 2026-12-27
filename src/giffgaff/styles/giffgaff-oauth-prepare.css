@@ -1,6 +1,6 @@
-/* giffgaff OAuth 授权预备页专用样式
+/* giffgaff 授权准备页专用样式
  * 基于 design-system.css token 与 giffgaff 品牌暖黄视觉语言
- * 重点适配：右侧打开 DevTools 后的窄视口、手机宽度、键盘焦点与深色模式
+ * 重点适配：右侧打开 DevTools 后的窄视口（~420px）、手机宽度、键盘焦点与深色模式
  */
 
 :root {
@@ -8,21 +8,22 @@
   --prepare-brand-hover: #f0be00;
   --prepare-brand-active: #e0b000;
   --prepare-brand-ink: #1a1500;
-  --prepare-brand-border: rgba(217, 155, 0, 0.38);
+  --prepare-brand-border: rgba(217, 155, 0, 0.42);
+  --prepare-brand-soft: rgba(255, 204, 0, 0.16);
 
   --prepare-bg-start: #fff9eb;
   --prepare-bg-end: #ffefc2;
   --prepare-surface: #ffffff;
-  --prepare-surface-subtle: #faf8f2;
-  --prepare-surface-elevated: #fffdf6;
+  --prepare-surface-subtle: #faf8f3;
+  --prepare-surface-warm: linear-gradient(180deg, #fffdf4 0%, #fff7db 100%);
+  --prepare-next-bg: #faf9f5;
   --prepare-ink: #1f2328;
   --prepare-ink-secondary: #4a5058;
   --prepare-ink-muted: #5f6670;
-  --prepare-border: rgba(31, 35, 40, 0.12);
+  --prepare-border: rgba(31, 35, 40, 0.11);
   --prepare-border-strong: rgba(31, 35, 40, 0.2);
 
-  --prepare-rail: rgba(31, 35, 40, 0.14);
-  --prepare-chip-bg: #f3f1ea;
+  --prepare-chip-bg: #f1efe8;
   --prepare-chip-border: rgba(31, 35, 40, 0.14);
   --prepare-chip-ink: #1f2328;
   --prepare-code-bg: rgba(31, 35, 40, 0.06);
@@ -30,15 +31,21 @@
 
   --prepare-accent-blue: #0a58ca;
   --prepare-accent-blue-soft: rgba(13, 110, 253, 0.08);
-  --prepare-warn-red: #b42318;
-  --prepare-warn-red-soft: rgba(217, 45, 32, 0.08);
-  --prepare-warn-red-border: rgba(217, 45, 32, 0.24);
-  --prepare-alert-bg: #fff4ed;
-  --prepare-alert-border: #f5b992;
-  --prepare-alert-ink: #7a271a;
+  --prepare-accent-blue-border: rgba(13, 110, 253, 0.25);
+  --prepare-dot-red: #dc2626;
+  --prepare-note-bg: #ffffff;
+  --prepare-note-border: rgba(31, 35, 40, 0.1);
+  --prepare-note-ink: #4a5058;
 
-  --prepare-shadow: 0 10px 30px rgba(72, 52, 0, 0.09), 0 2px 6px rgba(0, 0, 0, 0.04);
-  --prepare-shadow-btn: 0 2px 0 rgba(160, 118, 0, 0.35), 0 6px 16px rgba(204, 153, 0, 0.24);
+  --prepare-alert-bg: #fff6ed;
+  --prepare-alert-border: #f3c49d;
+  --prepare-alert-ink: #7a2e16;
+  --prepare-alert-btn-bg: #1f2328;
+  --prepare-alert-btn-ink: #ffffff;
+  --prepare-alert-btn-hover: #333840;
+
+  --prepare-shadow: 0 12px 32px rgba(72, 52, 0, 0.09), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --prepare-shadow-btn: 0 2px 0 rgba(160, 118, 0, 0.36), 0 6px 16px rgba(204, 153, 0, 0.24);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -48,36 +55,43 @@
     --prepare-brand-active: #e6b800;
     --prepare-brand-ink: #141000;
     --prepare-brand-border: rgba(255, 208, 26, 0.42);
+    --prepare-brand-soft: rgba(255, 208, 26, 0.14);
 
     --prepare-bg-start: #17140f;
     --prepare-bg-end: #0f0d0a;
     --prepare-surface: #1f1d19;
     --prepare-surface-subtle: #26231e;
-    --prepare-surface-elevated: #282315;
+    --prepare-surface-warm: linear-gradient(180deg, #2b2517 0%, #241f13 100%);
+    --prepare-next-bg: #25221d;
     --prepare-ink: #f1efe9;
-    --prepare-ink-secondary: #cfcbc2;
-    --prepare-ink-muted: #b0aaa0;
+    --prepare-ink-secondary: #d4d0c7;
+    --prepare-ink-muted: #b3ada3;
     --prepare-border: rgba(255, 255, 255, 0.12);
-    --prepare-border-strong: rgba(255, 255, 255, 0.2);
+    --prepare-border-strong: rgba(255, 255, 255, 0.22);
 
-    --prepare-rail: rgba(255, 255, 255, 0.16);
-    --prepare-chip-bg: #2e2a23;
+    --prepare-chip-bg: #312d25;
     --prepare-chip-border: rgba(255, 255, 255, 0.16);
     --prepare-chip-ink: #f1efe9;
     --prepare-code-bg: rgba(255, 255, 255, 0.1);
     --prepare-code-ink: #ffe58f;
 
-    --prepare-accent-blue: #7ab3ff;
-    --prepare-accent-blue-soft: rgba(96, 165, 250, 0.12);
-    --prepare-warn-red: #fca5a5;
-    --prepare-warn-red-soft: rgba(239, 68, 68, 0.14);
-    --prepare-warn-red-border: rgba(248, 113, 113, 0.34);
-    --prepare-alert-bg: rgba(127, 29, 29, 0.28);
-    --prepare-alert-border: rgba(248, 113, 113, 0.4);
-    --prepare-alert-ink: #fecaca;
+    --prepare-accent-blue: #80b7ff;
+    --prepare-accent-blue-soft: rgba(96, 165, 250, 0.14);
+    --prepare-accent-blue-border: rgba(128, 183, 255, 0.36);
+    --prepare-dot-red: #f87171;
+    --prepare-note-bg: #1e1c18;
+    --prepare-note-border: rgba(255, 255, 255, 0.1);
+    --prepare-note-ink: #d4d0c7;
 
-    --prepare-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.25);
-    --prepare-shadow-btn: 0 2px 0 rgba(0, 0, 0, 0.4), 0 6px 18px rgba(255, 208, 26, 0.18);
+    --prepare-alert-bg: rgba(127, 29, 29, 0.26);
+    --prepare-alert-border: rgba(248, 113, 113, 0.38);
+    --prepare-alert-ink: #fecaca;
+    --prepare-alert-btn-bg: #ffd01a;
+    --prepare-alert-btn-ink: #141000;
+    --prepare-alert-btn-hover: #ffdb4d;
+
+    --prepare-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), 0 2px 6px rgba(0, 0, 0, 0.25);
+    --prepare-shadow-btn: 0 2px 0 rgba(0, 0, 0, 0.42), 0 6px 18px rgba(255, 208, 26, 0.18);
   }
 }
 
@@ -98,12 +112,12 @@ body.prepare-body {
   color: var(--prepare-ink);
   font-family: var(--font-sans);
   line-height: 1.5;
-  padding: clamp(12px, 3vw, 28px) clamp(12px, 3vw, 20px);
+  padding: clamp(14px, 3vw, 28px) clamp(12px, 3vw, 20px);
 }
 
 .prepare-shell {
   width: 100%;
-  max-width: 580px;
+  max-width: 560px;
   margin: 0 auto;
 }
 
@@ -111,28 +125,72 @@ body.prepare-body {
   display: none;
 }
 
-/* 顶部轻量工具栏 */
+/* 顶部栏：左侧品牌标识，右侧指南与语言切换 */
+.prepare-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.prepare-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--prepare-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.prepare-brand-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--prepare-brand-soft);
+  border: 1px solid var(--prepare-brand-border);
+  color: #a87700;
+}
+
+@media (prefers-color-scheme: dark) {
+  .prepare-brand-icon {
+    color: var(--prepare-brand);
+  }
+}
+
+.prepare-brand-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .prepare-topbar-actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
+  gap: 7px;
+  flex-shrink: 0;
 }
 
 .prepare-guide-link {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.8125rem;
-  font-weight: 500;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--prepare-ink-secondary);
   text-decoration: none;
   padding: 5px 10px;
   border-radius: 999px;
   border: 1px solid var(--prepare-border);
   background: var(--prepare-surface);
+  white-space: nowrap;
   transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
 }
 
@@ -155,13 +213,14 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
 }
 
 .prepare-lang-btn.lang-switch {
-  padding: 5px 11px;
-  font-size: 0.8125rem;
+  padding: 5px 10px;
+  font-size: 0.8rem;
   font-weight: 600;
   border-radius: 999px;
   border: 1px solid var(--prepare-border);
   background: var(--prepare-surface);
   color: var(--prepare-ink);
+  white-space: nowrap;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -179,16 +238,16 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
   border-top: 3px solid var(--prepare-brand);
   border-radius: var(--radius-lg);
   box-shadow: var(--prepare-shadow);
-  padding: clamp(16px, 3.5vw, 24px);
+  padding: clamp(18px, 3.6vw, 26px);
 }
 
 .prepare-header {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .prepare-title {
   margin: 0 0 6px;
-  font-size: clamp(1.25rem, 4vw, 1.5rem);
+  font-size: clamp(1.25rem, 4vw, 1.45rem);
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.25;
@@ -197,40 +256,25 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
 
 .prepare-subtitle {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.89rem;
   color: var(--prepare-ink-secondary);
+  line-height: 1.5;
 }
 
-/* 紧凑分步列表 */
+/* 两段式语义步骤列表：第 1 步独立高亮卡，第 2/3 步合并为柔和次级分组 */
 .prepare-steps {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 
 .prepare-step {
-  position: relative;
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr);
-  gap: 10px 12px;
+  gap: 0 12px;
   align-items: start;
-  padding: 0 14px;
-  border: 1px solid transparent;
-}
-
-/* 非末步纵向连接线 */
-.prepare-step:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 27px;
-  top: 30px;
-  bottom: -12px;
-  width: 2px;
-  background: var(--prepare-rail);
-  pointer-events: none;
 }
 
 .prepare-step-num {
@@ -240,12 +284,12 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  background: var(--prepare-chip-bg);
-  border: 1px solid var(--prepare-chip-border);
-  color: var(--prepare-ink);
-  z-index: 1;
+  background: var(--prepare-surface);
+  border: 1px solid var(--prepare-border-strong);
+  color: var(--prepare-ink-secondary);
+  flex-shrink: 0;
 }
 
 .prepare-step-body {
@@ -254,8 +298,8 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
 }
 
 .prepare-step-title {
-  margin: 0 0 6px;
-  font-size: 0.95rem;
+  margin: 0 0 5px;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--prepare-ink);
   line-height: 1.35;
@@ -265,22 +309,17 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
   margin: 0;
   font-size: 0.875rem;
   color: var(--prepare-ink-secondary);
-  line-height: 1.5;
+  line-height: 1.55;
   overflow-wrap: anywhere;
 }
 
-/* 第一步 + 继续授权主操作：视觉重点卡片 */
+/* 阶段一：当前立即执行的高亮卡 */
 .prepare-step--primary {
-  background: var(--prepare-surface-elevated);
+  background: var(--prepare-surface-warm);
   border: 1px solid var(--prepare-brand-border);
   border-radius: var(--radius-md);
-  padding: 14px;
-}
-
-.prepare-step--primary::after {
-  left: 27px;
-  top: 44px;
-  bottom: -12px;
+  padding: 16px;
+  margin-bottom: 12px;
 }
 
 .prepare-step--primary .prepare-step-num {
@@ -289,12 +328,30 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
   color: var(--prepare-brand-ink);
 }
 
+/* 阶段二：跳转后依次完成的两步（共用柔和背景与圆角，中间细线分隔） */
+.prepare-step--next-start {
+  background: var(--prepare-next-bg);
+  border: 1px solid var(--prepare-border);
+  border-bottom: none;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  padding: 14px 16px;
+}
+
+.prepare-step--next-end {
+  background: var(--prepare-next-bg);
+  border: 1px solid var(--prepare-border);
+  border-top: 1px solid var(--prepare-border);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  padding: 14px 16px;
+}
+
+/* 路径芯片 */
 .prepare-path-chips {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 5px;
-  margin-top: 8px;
+  margin-top: 9px;
 }
 
 .prepare-chip {
@@ -313,14 +370,8 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
 
 .prepare-chip--accent {
   background: var(--prepare-accent-blue-soft);
-  border-color: rgba(13, 110, 253, 0.25);
+  border-color: var(--prepare-accent-blue-border);
   color: var(--prepare-accent-blue);
-}
-
-@media (prefers-color-scheme: dark) {
-  .prepare-chip--accent {
-    border-color: rgba(122, 179, 255, 0.35);
-  }
 }
 
 .prepare-chip-sep {
@@ -329,11 +380,9 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
   user-select: none;
 }
 
-/* 主按钮紧邻第一步动作区 */
+/* 主按钮区：靠留白与阴影建立主次，不用虚线分割 */
 .prepare-action-box {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--prepare-brand-border);
+  margin-top: 14px;
 }
 
 .prepare-cta {
@@ -342,13 +391,13 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 10px 18px;
+  min-height: 46px;
+  padding: 11px 18px;
   border-radius: 10px;
   border: 1px solid var(--prepare-brand-border);
   background: var(--prepare-brand);
   color: var(--prepare-brand-ink);
-  font-size: 0.975rem;
+  font-size: 0.98rem;
   font-weight: 700;
   line-height: 1.25;
   text-align: center;
@@ -369,31 +418,35 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
 }
 
 .prepare-action-hint {
-  margin: 7px 0 0;
+  margin: 8px 0 0;
   font-size: 0.78rem;
   color: var(--prepare-ink-muted);
   text-align: center;
   line-height: 1.4;
 }
 
-/* callback 行标红提示 */
-.prepare-red-note {
+/* 温和的安心提示条：中性淡底 + 红色小圆点呼应 DevTools 标红行 */
+.prepare-normal-note {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
-  margin: 8px 0 0;
-  padding: 7px 10px;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 8px 11px;
   border-radius: 8px;
-  background: var(--prepare-warn-red-soft);
-  border: 1px solid var(--prepare-warn-red-border);
-  color: var(--prepare-warn-red);
+  background: var(--prepare-note-bg);
+  border: 1px solid var(--prepare-note-border);
+  color: var(--prepare-note-ink);
   font-size: 0.8125rem;
   line-height: 1.45;
 }
 
-.prepare-red-note svg {
+.prepare-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--prepare-dot-red);
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 5px;
 }
 
 /* 行内代码与按键 */
@@ -411,12 +464,13 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
 
 .prepare-card kbd {
   font-weight: 600;
+  background: var(--prepare-surface);
   box-shadow: 0 1px 0 var(--prepare-border);
 }
 
-/* 折叠式补救说明 */
+/* 折叠式排查区 */
 .prepare-troubleshoot {
-  margin-top: 16px;
+  margin-top: 14px;
   border: 1px solid var(--prepare-border);
   border-radius: var(--radius-md);
   background: var(--prepare-surface-subtle);
@@ -430,7 +484,7 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
   justify-content: space-between;
   gap: 8px;
   padding: 11px 14px;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--prepare-ink-secondary);
   cursor: pointer;
@@ -472,27 +526,68 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
   padding-left: 18px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
-/* 缺少授权参数警告状态 */
+/* 授权参数失效状态：带可点击返回按钮的恢复卡 */
 .prepare-alert {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
   gap: 10px;
   margin: 0;
-  padding: 14px;
+  padding: 16px;
   border-radius: var(--radius-md);
   background: var(--prepare-alert-bg);
   border: 1px solid var(--prepare-alert-border);
   color: var(--prepare-alert-ink);
-  font-size: 0.9rem;
-  line-height: 1.5;
 }
 
-.prepare-alert svg {
+.prepare-alert-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prepare-alert-head svg {
   flex-shrink: 0;
-  margin-top: 2px;
+}
+
+.prepare-alert-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--prepare-alert-ink);
+}
+
+.prepare-alert-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--prepare-alert-ink);
+}
+
+.prepare-alert-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 9px;
+  background: var(--prepare-alert-btn-bg);
+  color: var(--prepare-alert-btn-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.prepare-alert-btn:hover {
+  background: var(--prepare-alert-btn-hover);
+  color: var(--prepare-alert-btn-ink);
+  transform: translateY(-1px);
 }
 
 /* 无脚本回退 */
@@ -507,10 +602,11 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
   font-size: 0.875rem;
 }
 
-/* 键盘焦点可见性（确保所有可交互元素在高对比度下清晰可见） */
+/* 键盘焦点可见性 */
 .prepare-cta:focus-visible,
 .prepare-guide-link:focus-visible,
-.prepare-lang-btn:focus-visible {
+.prepare-lang-btn:focus-visible,
+.prepare-alert-btn:focus-visible {
   outline: 2px solid var(--ring-outline);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px var(--ring-color);
@@ -521,17 +617,37 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
   outline-offset: -3px;
 }
 
-/* 窄视口 / 手机宽度紧凑优化 */
+/* 窄视口 / DevTools 分屏 / 手机宽度紧凑优化 */
 @media (max-width: 480px) {
+  .prepare-topbar {
+    gap: 8px;
+  }
+
+  .prepare-brand {
+    font-size: 0.82rem;
+    gap: 6px;
+  }
+
+  .prepare-brand-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+  }
+
+  .prepare-guide-link,
+  .prepare-lang-btn.lang-switch {
+    padding: 5px 9px;
+    font-size: 0.78rem;
+  }
+
   .prepare-card {
     border-radius: var(--radius-md);
-    padding: 14px;
+    padding: 16px 14px;
   }
 
   .prepare-step {
     grid-template-columns: 24px minmax(0, 1fr);
-    gap: 8px 10px;
-    padding: 0 12px;
+    gap: 0 10px;
   }
 
   .prepare-step-num {
@@ -540,18 +656,10 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
     font-size: 0.78rem;
   }
 
-  .prepare-step:not(:last-child)::after {
-    left: 23px;
-    top: 26px;
-  }
-
-  .prepare-step--primary {
-    padding: 12px;
-  }
-
-  .prepare-step--primary::after {
-    left: 23px;
-    top: 38px;
+  .prepare-step--primary,
+  .prepare-step--next-start,
+  .prepare-step--next-end {
+    padding: 13px 12px;
   }
 
   .prepare-chip {
@@ -563,6 +671,10 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
     min-height: 46px;
     font-size: 0.95rem;
   }
+
+  .prepare-alert-btn {
+    width: 100%;
+  }
 }
 
 /* 尊重减少动态效果偏好 */
@@ -570,11 +682,13 @@ html[data-locale="en"] .prepare-guide-link.lang-en {
   .prepare-cta,
   .prepare-guide-link,
   .prepare-troubleshoot-summary,
-  .prepare-chevron {
+  .prepare-chevron,
+  .prepare-alert-btn {
     transition: none !important;
   }
 
-  .prepare-cta:hover {
+  .prepare-cta:hover,
+  .prepare-alert-btn:hover {
     transform: none;
   }
 }

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
     <meta name="robots" content="noindex">
-    <title>giffgaff OAuth</title>
+    <title>Giffgaff 授权准备</title>
     <link rel="icon" href="/src/assets/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="/src/styles/design-system.css">
     <link rel="stylesheet" href="/src/giffgaff/styles/giffgaff-oauth-prepare.css">
@@ -14,15 +14,25 @@
 <body class="prepare-body">
     <main class="prepare-shell">
         <div class="prepare-topbar">
+            <div class="prepare-brand" aria-label="Giffgaff eSIM">
+                <span class="prepare-brand-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/>
+                        <rect x="8" y="11" width="8" height="7" rx="1"/>
+                        <path d="M12 11v7M8 14.5h8"/>
+                    </svg>
+                </span>
+                <span class="prepare-brand-text">Giffgaff eSIM</span>
+            </div>
             <div class="prepare-topbar-actions">
                 <a class="prepare-guide-link lang-zh" href="https://github.com/Silentely/eSIM-Tools/blob/main/docs/User_Guide.md#oauth方式登录" target="_blank" rel="noopener noreferrer">
-                    <span>OAuth 指南</span>
+                    <span>图文指南</span>
                     <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M6 3h7v7M13 3L6 10"/>
                     </svg>
                 </a>
                 <a class="prepare-guide-link lang-en" href="https://github.com/Silentely/eSIM-Tools/blob/main/docs/User_Guide_EN.md#oauth-login" target="_blank" rel="noopener noreferrer">
-                    <span>OAuth Guide</span>
+                    <span>Guide</span>
                     <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M6 3h7v7M13 3L6 10"/>
                     </svg>
@@ -34,12 +44,12 @@
         <article class="prepare-card">
             <header class="prepare-header">
                 <h1 class="prepare-title">
-                    <span class="lang-zh">准备 giffgaff 授权</span>
-                    <span class="lang-en">Prepare giffgaff authorization</span>
+                    <span class="lang-zh">准备 Giffgaff 授权</span>
+                    <span class="lang-en">Prepare Giffgaff sign-in</span>
                 </h1>
                 <p class="prepare-subtitle">
-                    <span class="lang-zh">保持原工具页打开，稍后要切回去粘贴授权链接。</span>
-                    <span class="lang-en">Keep the original tool tab open so you can paste the authorization link there.</span>
+                    <span class="lang-zh">保持原工具页打开，稍后切回去粘贴授权链接。</span>
+                    <span class="lang-en">Keep the original tool tab open to paste the link afterward.</span>
                 </p>
             </header>
 
@@ -49,12 +59,12 @@
                         <span class="prepare-step-num" aria-hidden="true">1</span>
                         <div class="prepare-step-body">
                             <h2 class="prepare-step-title">
-                                <span class="lang-zh">先在本标签页打开 Network</span>
+                                <span class="lang-zh">先在本页打开「网络」面板</span>
                                 <span class="lang-en">Open Network in this tab first</span>
                             </h2>
                             <p class="prepare-step-desc">
-                                <span class="lang-zh">按 <kbd>F12</kbd> 或右键「检查」，切到 <strong>网络（Network）</strong> 并选中筛选 <strong>「全部 / All」</strong>。</span>
-                                <span class="lang-en">Press <kbd>F12</kbd> or right-click "Inspect", open <strong>Network</strong>, and select the <strong>All</strong> filter.</span>
+                                <span class="lang-zh">按 <kbd class="devtools-shortcut">F12</kbd> 或右键「检查」→ <strong>网络（Network）</strong> → <strong>全部 / All</strong></span>
+                                <span class="lang-en">Press <kbd class="devtools-shortcut">F12</kbd> or right-click "Inspect" → <strong>Network</strong> → <strong>All</strong></span>
                             </p>
                             <div class="prepare-action-box">
                                 <a id="continueAuthorization" class="prepare-cta" rel="noreferrer">
@@ -65,14 +75,14 @@
                                     </svg>
                                 </a>
                                 <p class="prepare-action-hint">
-                                    <span class="lang-zh">点击后请保持 Network 开启。</span>
-                                    <span class="lang-en">Leave Network open after clicking.</span>
+                                    <span class="lang-zh">保持网络面板开启后再点此继续</span>
+                                    <span class="lang-en">Keep Network open before clicking</span>
                                 </p>
                             </div>
                         </div>
                     </li>
 
-                    <li class="prepare-step">
+                    <li class="prepare-step prepare-step--next-start">
                         <span class="prepare-step-num" aria-hidden="true">2</span>
                         <div class="prepare-step-body">
                             <h2 class="prepare-step-title">
@@ -80,8 +90,8 @@
                                 <span class="lang-en">Copy the authorization link</span>
                             </h2>
                             <p class="prepare-step-desc">
-                                <span class="lang-zh">在网络列表中找到 <code>callback/?code=…</code> 行，复制其完整地址：</span>
-                                <span class="lang-en">Select the <code>callback/?code=…</code> row in Network and copy its full URL:</span>
+                                <span class="lang-zh">在列表中选中 <code>callback/?code=…</code>，按路径复制完整地址：</span>
+                                <span class="lang-en">Select <code>callback/?code=…</code> in Network and copy:</span>
                             </p>
                             <div class="prepare-path-chips">
                                 <span class="prepare-chip">
@@ -99,29 +109,26 @@
                                     <span class="lang-en">Request URL</span>
                                 </span>
                             </div>
-                            <p class="prepare-red-note">
-                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="8" cy="8" r="6.5"/>
-                                    <path d="M8 5v3.5M8 11h.01"/>
-                                </svg>
+                            <p class="prepare-normal-note">
+                                <span class="prepare-status-dot" aria-hidden="true"></span>
                                 <span>
-                                    <span class="lang-zh"><code>callback</code> 行可能会标红，但请求 URL 仍可正常复制。</span>
-                                    <span class="lang-en">The <code>callback</code> row may appear in red, but its Request URL can still be copied.</span>
+                                    <span class="lang-zh">该行标红属正常现象，点击后仍可复制请求 URL</span>
+                                    <span class="lang-en">A red row is normal here; you can still copy its Request URL</span>
                                 </span>
                             </p>
                         </div>
                     </li>
 
-                    <li class="prepare-step">
+                    <li class="prepare-step prepare-step--next-end">
                         <span class="prepare-step-num" aria-hidden="true">3</span>
                         <div class="prepare-step-body">
                             <h2 class="prepare-step-title">
-                                <span class="lang-zh">返回原标签页粘贴并处理</span>
-                                <span class="lang-en">Return, paste, and process</span>
+                                <span class="lang-zh">回到原工具页完成登录</span>
+                                <span class="lang-en">Return and complete sign-in</span>
                             </h2>
                             <p class="prepare-step-desc">
-                                <span class="lang-zh">切回原来的工具页，粘贴完整链接，点击「确认登录」。</span>
-                                <span class="lang-en">Switch back to the original tool tab, paste the full link, and click "Complete sign-in".</span>
+                                <span class="lang-zh">切回原工具页，粘贴链接并点击「确认登录」。</span>
+                                <span class="lang-en">Switch back to the tool tab, paste the link, and click "Complete sign-in".</span>
                             </p>
                         </div>
                     </li>
@@ -130,8 +137,8 @@
                 <details class="prepare-troubleshoot">
                     <summary class="prepare-troubleshoot-summary">
                         <span>
-                            <span class="lang-zh">遇到 Cookie 过多或找不到回调？</span>
-                            <span class="lang-en">Too many cookies or a missing callback?</span>
+                            <span class="lang-zh">遇到 Cookie 过多或找不到链接？</span>
+                            <span class="lang-en">Too many cookies or can't find the link?</span>
                         </span>
                         <svg class="prepare-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M4 6l4 4 4-4"/>
@@ -140,34 +147,47 @@
                     <div class="prepare-troubleshoot-body">
                         <ul class="prepare-troubleshoot-list">
                             <li>
-                                <span class="lang-zh"><strong>跳转提示 Cookie 过多。</strong>在浏览器设置的「Cookie 与网络数据」中搜索 <code>giffgaff.com</code>，删除该站点及相关子域名的 Cookie。重新登录 giffgaff 官网，再回原 eSIM-Tools 标签页重新开始 OAuth 登录。</span>
-                                <span class="lang-en"><strong>The redirect reports too many cookies.</strong> In your browser's cookie and site data settings, search for <code>giffgaff.com</code> and remove cookies for that site and its related subdomains. Sign in to giffgaff again, then restart OAuth from the original eSIM-Tools tab.</span>
+                                <span class="lang-zh"><strong>跳转提示 Cookie 过多：</strong>在浏览器设置的「Cookie 与网络数据」中搜索 <code>giffgaff.com</code>，删除该站点及相关子域名的 Cookie，重新登录官网后再回原工具页重新开始登录。</span>
+                                <span class="lang-en"><strong>Too many cookies on redirect:</strong> In your browser's cookie and site data settings, search for <code>giffgaff.com</code> and remove cookies for it and its subdomains. Sign in to giffgaff again, then restart from the original tool tab.</span>
                             </li>
                             <li>
-                                <span class="lang-zh">可改在 <code>authorize</code> 的 <code>303</code> 响应中复制 <strong>响应标头 → <code>Location</code></strong>（Response Headers → Location）。</span>
-                                <span class="lang-en">Alternatively, select the <code>303</code> <code>authorize</code> request and copy <strong>Response Headers → <code>Location</code></strong>.</span>
+                                <span class="lang-zh">找不到 <code>callback</code> 行时，可在 <code>303</code> 的 <code>authorize</code> 请求中复制 <strong>响应标头 → <code>Location</code></strong>（Response Headers → Location）。</span>
+                                <span class="lang-en">If <code>callback</code> is missing, select the <code>303</code> <code>authorize</code> request and copy <strong>Response Headers → <code>Location</code></strong>.</span>
                             </li>
                             <li>
-                                <span class="lang-zh">若跳转后列表被清空，可在网络工具栏勾选 <strong>保留日志 / Keep log / Preserve log</strong>，确认官网已登录，再从原 eSIM-Tools 标签页重新开始。</span>
-                                <span class="lang-en">If entries clear after navigation, enable <strong>Keep log / Preserve log</strong> in the Network toolbar, verify you are signed in to giffgaff, and restart from the original eSIM-Tools tab.</span>
+                                <span class="lang-zh">若跳转后列表被清空，请勾选网络面板顶部的 <strong>保留日志 / Keep log / Preserve log</strong>，确认官网已登录，再从原工具页重新开始。</span>
+                                <span class="lang-en">If the list clears on redirect, enable <strong>Keep log / Preserve log</strong> in the Network toolbar, verify you are signed in to giffgaff, and restart from the original tool tab.</span>
                             </li>
                         </ul>
                     </div>
                 </details>
             </section>
 
-            <p id="missingAuthorization" class="prepare-alert" role="alert" hidden>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M8 2L1.5 13.5h13L8 2z"/>
-                    <path d="M8 6.5v3M8 11.5h.01"/>
-                </svg>
-                <span>
-                    <span class="lang-zh">授权信息已失效，请回到原工具页重新点击「开始官网授权登录」。</span>
-                    <span class="lang-en">Authorization details have expired. Return to the tool tab and click "Sign in via giffgaff" again.</span>
-                </span>
-            </p>
+            <div id="missingAuthorization" class="prepare-alert" role="alert" hidden>
+                <div class="prepare-alert-head">
+                    <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 2L1.5 13.5h13L8 2z"/>
+                        <path d="M8 6.5v3M8 11.5h.01"/>
+                    </svg>
+                    <h2 class="prepare-alert-title">
+                        <span class="lang-zh">授权信息已失效</span>
+                        <span class="lang-en">Authorization details expired</span>
+                    </h2>
+                </div>
+                <p class="prepare-alert-desc">
+                    <span class="lang-zh">请回到 Giffgaff 工具页重新点击「开始官网授权登录」。</span>
+                    <span class="lang-en">Return to the Giffgaff tool page and click "Sign in via giffgaff" again.</span>
+                </p>
+                <a class="prepare-alert-btn" href="/giffgaff">
+                    <span class="lang-zh">返回 Giffgaff 工具页</span>
+                    <span class="lang-en">Back to Giffgaff tool</span>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 8h10M9 4l4 4-4 4"/>
+                    </svg>
+                </a>
+            </div>
 
-            <noscript class="prepare-noscript">请启用 JavaScript 后重新开始 OAuth 登录。 Enable JavaScript and start OAuth login again.</noscript>
+            <noscript class="prepare-noscript">请启用 JavaScript 后重新开始官网授权登录。 Enable JavaScript and restart sign-in.</noscript>
         </article>
     </main>
 </body>

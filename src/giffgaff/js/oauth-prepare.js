@@ -1,7 +1,27 @@
-import { initI18n } from '../../js/modules/i18n.js';
+import { initI18n, getCurrentLocale, onLocaleChange } from '../../js/modules/i18n.js';
 import { oauthConfig } from './modules/api-config.js';
 
+function syncDocumentTitle(locale) {
+    document.title = locale === 'en' ? 'Prepare Giffgaff Sign-in' : 'Giffgaff 授权准备';
+}
+
 initI18n();
+syncDocumentTitle(getCurrentLocale());
+onLocaleChange((event) => {
+    const nextLocale = event && event.detail && event.detail.locale
+        ? event.detail.locale
+        : getCurrentLocale();
+    syncDocumentTitle(nextLocale);
+});
+
+const platformText = navigator.platform || navigator.userAgent || '';
+const userAgentText = navigator.userAgent || '';
+const isDesktopMac = /Mac/i.test(platformText) && !/iPhone|iPad|iPod/i.test(userAgentText);
+if (isDesktopMac) {
+    document.querySelectorAll('.devtools-shortcut').forEach((el) => {
+        el.textContent = '⌘⌥I';
+    });
+}
 
 const prepareParams = new URLSearchParams(window.location.hash.slice(1));
 const state = prepareParams.get('state');
