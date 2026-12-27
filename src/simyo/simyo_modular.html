@@ -130,8 +130,8 @@
                     </div>
                     <div class="status-item">
                         <span class="status-label">
-                            <span class="lang-zh">Session Token:</span>
-                            <span class="lang-en">Session Token:</span>
+                            <span class="lang-zh">登录状态:</span>
+                            <span class="lang-en">Sign-in status:</span>
                         </span>
                         <span id="statusSessionToken" class="status-value disconnected">未登录</span>
                     </div>
@@ -158,16 +158,16 @@
                     </div>
                     <div class="status-item">
                         <span class="status-label">
-                            <span class="lang-zh">LPA字符串:</span>
-                            <span class="lang-en">LPA string:</span>
+                            <span class="lang-zh">安装代码:</span>
+                            <span class="lang-en">Install code:</span>
                         </span>
                         <span id="statusLpaString" class="status-value disconnected">未生成</span>
                     </div>
                 </div>
-                <button id="clearSessionBtn" class="clear-session-btn" aria-label="清除会话并重置所有进度">
+                <button id="clearSessionBtn" class="clear-session-btn" aria-label="重置进度并清除本地登录状态">
                     <i class="fas fa-trash-alt" aria-hidden="true"></i>
-                    <span class="lang-zh">清除会话</span>
-                    <span class="lang-en">Clear session</span>
+                    <span class="lang-zh">重置进度</span>
+                    <span class="lang-en">Reset progress</span>
                 </button>
             </details>
         </div>
@@ -182,8 +182,8 @@
             <p>
                 <strong class="lang-zh">更换设备：</strong>
                 <strong class="lang-en">Device change:</strong>
-                <span class="lang-zh">在APP中发起设备更换后，验证码将发送到邮箱，使用本工具完成验证并生成二维码</span>
-                <span class="lang-en">Request a device change in the app, check your email for the code, then use this tool to verify and generate a QR code</span>
+                <span class="lang-zh">登录后可直接在本页发起设备更换，查收注册邮箱验证码即可生成安装二维码</span>
+                <span class="lang-en">Sign in to request a device change here, verify with your email code, and generate a QR code</span>
             </p>
             <p>
                 <strong class="lang-zh">保号服务：</strong>
@@ -194,8 +194,8 @@
             <p class="text-dark fw-bold">
                 <strong class="lang-zh">⚠️ 重要提示：</strong>
                 <strong class="lang-en">⚠️ Important:</strong>
-                <span class="lang-zh">Session Token 有效期仅为 5 分钟，请尽快完成设备更换和获取操作</span>
-                <span class="lang-en">Session Token is valid for only 5 minutes. Please complete the process quickly</span>
+                <span class="lang-zh">登录后有效期约为 5 分钟，请尽快完成操作，超时重新登录即可</span>
+                <span class="lang-en">Your sign-in expires in about 5 minutes. Complete the steps promptly or sign in again if it times out</span>
             </p>
         </div>
 
@@ -212,7 +212,7 @@
                 <div class="step-number">2</div>
                 <div class="step-text">
                     <span class="lang-zh">登录验证</span>
-                    <span class="lang-en">Login MFA</span>
+                    <span class="lang-en">2-step login</span>
                 </div>
             </div>
             <div class="step" data-step="3">
@@ -266,8 +266,8 @@
                             <span class="lang-en">Password</span>
                         </label>
                         <small id="pwdHelp" class="text-muted">
-                            <span class="lang-zh">仅用于向官方接口鉴权，不会被本页面保存</span>
-                            <span class="lang-en">Used only for Simyo authentication; never stored locally</span>
+                            <span class="lang-zh">仅用于本次登录验证，本页面不会保存您的密码</span>
+                            <span class="lang-en">Used only for this sign-in; your password is never saved</span>
                         </small>
                     </div>
 
@@ -294,8 +294,8 @@
                 </div>
                 <div class="card-body">
                     <p class="mb-3 step-prompt">
-                        <span class="lang-zh">您的账号已开启登录二次验证。验证码已发到绑定渠道；短信与邮箱均只需输入收到的 6 位数字。（未开启 MFA 的账号不会进入本步骤。）</span>
-                        <span class="lang-en">Login MFA is enabled on your account. Enter the 6-digit code from SMS or email. (Accounts without MFA skip this step.)</span>
+                        <span class="lang-zh">您的账号开启了登录二次验证，请输入短信或邮箱收到的 6 位数字验证码：</span>
+                        <span class="lang-en">2-step login is enabled on your account. Enter the 6-digit code from SMS or email:</span>
                     </p>
                     <p id="mfaHintText" class="mb-4 text-muted" aria-live="polite"></p>
 
@@ -335,12 +335,12 @@
                 <div class="card-body">
                     <div class="alert alert-info">
                         <h5><i class="fas fa-info-circle me-2" aria-hidden="true"></i>
-                            <span class="lang-zh">新版流程说明（邮箱验证）</span>
-                            <span class="lang-en">New workflow (Email verification)</span>
+                            <span class="lang-zh">换机验证步骤</span>
+                            <span class="lang-en">Device change steps</span>
                         </h5>
                         <p class="mb-2">
-                            <strong class="lang-zh">Simyo已更新设备更换流程，现在使用邮箱验证：</strong>
-                            <strong class="lang-en">Simyo has updated the device change flow to use email verification:</strong>
+                            <strong class="lang-zh">设备更换通过注册邮箱验证：</strong>
+                            <strong class="lang-en">Device changes are verified by email:</strong>
                         </p>
                         <ol class="mb-0">
                             <li>
@@ -535,8 +535,8 @@
                     </div>
 
                     <p class="mb-4 step-prompt">
-                        <span class="lang-zh">完成eSIM安装后，点击下方按钮通知Simyo服务器：</span>
-                        <span class="lang-en">After installing the eSIM, click below to notify Simyo servers:</span>
+                        <span class="lang-zh">手机成功装好 eSIM 后，点击下方按钮完成激活确认：</span>
+                        <span class="lang-en">After installing the eSIM on your phone, click below to finish activation:</span>
                     </p>
 
                     <div class="btn-group">

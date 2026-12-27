@@ -68,7 +68,7 @@
                 <a id="tutorialBtn" class="login-btn" href="https://github.com/Silentely/eSIM-Tools/blob/main/docs/User_Guide.md" target="_blank" rel="noopener noreferrer" aria-label="查看教程">
                     <i class="fas fa-book" aria-hidden="true"></i>
                     <span class="lang-zh">查看教程</span>
-                    <span class="lang-en">View Tutorial</span>
+                    <span class="lang-en">Tutorial</span>
                 </a>
                 <a href="https://github.com/Silentely/eSIM-Tools" target="_blank" class="github-btn" aria-label="打开GitHub仓库">
                     <i class="fab fa-github" aria-hidden="true"></i> GitHub
@@ -182,22 +182,22 @@
                     </div>
                     <div class="status-item">
                         <span class="status-label">
-                            <span class="lang-zh">Access Token:</span>
-                            <span class="lang-en">Access Token:</span>
+                            <span class="lang-zh">登录状态:</span>
+                            <span class="lang-en">Sign-in status:</span>
                         </span>
                         <span id="statusAccessToken" class="status-value disconnected">未登录</span>
                     </div>
                     <div class="status-item">
                         <span class="status-label">
-                            <span class="lang-zh">MFA 签名:</span>
-                            <span class="lang-en">MFA signature:</span>
+                            <span class="lang-zh">身份验证:</span>
+                            <span class="lang-en">Verification:</span>
                         </span>
                         <span id="statusMfaSignature" class="status-value disconnected">未验证</span>
                     </div>
                     <div class="status-item">
                         <span class="status-label">
-                            <span class="lang-zh">会员ID:</span>
-                            <span class="lang-en">Member ID:</span>
+                            <span class="lang-zh">账号信息:</span>
+                            <span class="lang-en">Account:</span>
                         </span>
                         <span id="statusMemberId" class="status-value disconnected">未获取</span>
                     </div>
@@ -223,16 +223,16 @@
                     </div>
                     <div class="status-item">
                         <span class="status-label">
-                            <span class="lang-zh">LPA字符串:</span>
-                            <span class="lang-en">LPA string:</span>
+                            <span class="lang-zh">安装代码:</span>
+                            <span class="lang-en">Install code:</span>
                         </span>
                         <span id="statusLpaString" class="status-value disconnected">未生成</span>
                     </div>
                 </div>
-                <button id="clearSessionBtn" class="clear-session-btn" aria-label="清除会话并重置所有进度">
+                <button id="clearSessionBtn" class="clear-session-btn" aria-label="重置进度并清除本地登录状态">
                     <i class="fas fa-trash-alt" aria-hidden="true"></i>
-                    <span class="lang-zh">清除会话</span>
-                    <span class="lang-en">Clear session</span>
+                    <span class="lang-zh">重置进度</span>
+                    <span class="lang-en">Reset progress</span>
                 </button>
             </details>
         </div>
@@ -242,15 +242,15 @@
             <div class="step active" role="listitem" aria-current="step" data-step="1">
                 <div class="step-number" aria-hidden="true">1</div>
                 <div class="step-text">
-                    <span class="lang-zh">OAuth登录</span>
-                    <span class="lang-en">OAuth login</span>
+                    <span class="lang-zh">账号登录</span>
+                    <span class="lang-en">Sign in</span>
                 </div>
             </div>
             <div class="step" data-step="2">
                 <div class="step-number">2</div>
                 <div class="step-text">
-                    <span class="lang-zh">邮件验证</span>
-                    <span class="lang-en">Email verification</span>
+                    <span class="lang-zh">身份验证</span>
+                    <span class="lang-en">Verify</span>
                 </div>
             </div>
             <div class="step" data-step="3">
@@ -291,12 +291,12 @@
                                 <div class="card-body text-center">
                                     <i class="fas fa-shield-alt fa-3x mb-3" style="color: var(--primary);"></i>
                                     <h5>
-                                        <span class="lang-zh">OAuth 2.0 登录</span>
-                                        <span class="lang-en">OAuth 2.0 login</span>
+                                        <span class="lang-zh">官网授权登录</span>
+                                        <span class="lang-en">Official sign-in</span>
                                     </h5>
                                     <p class="text-muted">
-                                        <span class="lang-zh">安全的官方认证方式</span>
-                                        <span class="lang-en">Secure official authentication</span>
+                                        <span class="lang-zh">通过 Giffgaff 官网安全登录</span>
+                                        <span class="lang-en">Sign in securely via giffgaff.com</span>
                                     </p>
                                     <small class="text-success">
                                         <span class="lang-zh">✓ 推荐使用</span>
@@ -314,8 +314,8 @@
                                         <span class="lang-en">Cookie login</span>
                                     </h5>
                                     <p class="text-muted">
-                                        <span class="lang-zh">使用已有登录Cookie</span>
-                                        <span class="lang-en">Use an existing session cookie</span>
+                                        <span class="lang-zh">通过浏览器登录信息</span>
+                                        <span class="lang-en">Use existing browser sign-in</span>
                                     </p>
                                     <small class="text-danger">
                                         <span class="lang-zh">⚠ 暂无法使用</span>
@@ -331,8 +331,8 @@
                     <!-- OAuth登录区域 -->
                     <div id="oauthLoginSection" class="mt-4" style="display: none;">
                         <h5 class="mb-3">
-                            <span class="lang-zh">OAuth 2.0 登录</span>
-                            <span class="lang-en">OAuth 2.0 login</span>
+                            <span class="lang-zh">官网授权登录</span>
+                            <span class="lang-en">Official sign-in</span>
                         </h5>
 
                         <div class="alert alert-info mb-4">
@@ -342,17 +342,17 @@
                                     <span class="lang-en"><strong>Sign in to giffgaff.</strong> Open the <a href="https://www.giffgaff.com" target="_blank" rel="noopener noreferrer">giffgaff website</a> in another tab, sign in, then return here.</span>
                                 </li>
                                 <li>
-                                    <span class="lang-zh"><strong>在预备页授权。</strong>点击「开始 OAuth 登录」后，在新开的预备页先打开开发者工具的<strong>网络（Network）</strong>面板，再点「继续授权」。</span>
-                                    <span class="lang-en"><strong>Continue in the preparation tab.</strong> Click “Start OAuth login”, then open DevTools → <strong>Network</strong> in the new tab before clicking “Continue to authorization”.</span>
+                                    <span class="lang-zh"><strong>在预备页授权。</strong>点击「开始官网授权登录」后，在新开的预备页先打开开发者工具的<strong>网络（Network）</strong>面板，再点「继续授权」。</span>
+                                    <span class="lang-en"><strong>Continue in the preparation tab.</strong> Click "Sign in via giffgaff", then open DevTools → <strong>Network</strong> in the new tab before clicking "Continue to authorization".</span>
                                 </li>
                                 <li>
-                                    <span class="lang-zh"><strong>把回调贴回本页。</strong>在 Network 选中 <code>callback/?code=…</code>，复制完整的「请求 URL」，切回本页粘贴并点「处理回调」。</span>
-                                    <span class="lang-en"><strong>Paste the callback here.</strong> In Network, select <code>callback/?code=…</code> and copy its full Request URL. Return to this tab, paste it, and click “Process callback”.</span>
+                                    <span class="lang-zh"><strong>把授权链接贴回本页。</strong>在 Network 选中 <code>callback/?code=…</code>，复制完整的「请求 URL」，切回本页粘贴并点「确认登录」。</span>
+                                    <span class="lang-en"><strong>Paste the authorization link here.</strong> In Network, select <code>callback/?code=…</code> and copy its full Request URL. Return to this tab, paste it, and click "Complete sign-in".</span>
                                 </li>
                             </ol>
                             <p class="small mb-2">
-                                <span class="lang-zh"><strong>如果跳转提示 Cookie 过多：</strong>在浏览器设置的「Cookie 与网络数据」中清除 <code>giffgaff.com</code> 的相关 Cookie，重新登录官网，再回本页开始 OAuth 登录。</span>
-                                <span class="lang-en"><strong>If the redirect reports too many cookies:</strong> Open your browser’s cookie and site data settings, remove the cookies for <code>giffgaff.com</code>, then sign in to giffgaff again and restart OAuth here.</span>
+                                <span class="lang-zh"><strong>如果跳转提示 Cookie 过多：</strong>在浏览器设置的「Cookie 与网络数据」中清除 <code>giffgaff.com</code> 的相关 Cookie，重新登录官网，再回本页重新开始登录。</span>
+                                <span class="lang-en"><strong>If the redirect reports too many cookies:</strong> Open your browser's cookie and site data settings, remove the cookies for <code>giffgaff.com</code>, then sign in to giffgaff again and restart sign-in here.</span>
                             </p>
                             <a class="lang-zh" href="https://github.com/Silentely/eSIM-Tools/blob/main/docs/User_Guide.md#oauth方式登录" target="_blank" rel="noopener noreferrer">查看 Network 截图与排查步骤</a>
                             <a class="lang-en" href="https://github.com/Silentely/eSIM-Tools/blob/main/docs/User_Guide_EN.md#oauth-login" target="_blank" rel="noopener noreferrer">See the Network screenshot and troubleshooting steps</a>
@@ -361,8 +361,8 @@
                         <div class="btn-group">
                             <button id="oauthLoginBtn" class="btn btn-primary">
                                 <i class="fas fa-sign-in-alt me-2"></i>
-                                <span class="lang-zh">开始 OAuth 登录</span>
-                                <span class="lang-en">Start OAuth login</span>
+                                <span class="lang-zh">开始官网授权登录</span>
+                                <span class="lang-en">Sign in via giffgaff</span>
                             </button>
                         </div>
 
@@ -381,21 +381,21 @@
                             <div class="form-floating mb-2">
                                 <textarea id="callbackUrl" class="form-control" aria-describedby="callbackUrlExample" placeholder="giffgaff://auth/callback/" style="height: 100px;"></textarea>
                                 <label for="callbackUrl">
-                                    <span class="lang-zh">回调 URL（从 Network 复制）</span>
-                                    <span class="lang-en">Callback URL (from Network)</span>
+                                    <span class="lang-zh">授权返回链接（从 Network 复制）</span>
+                                    <span class="lang-en">Authorization link (from Network)</span>
                                 </label>
                             </div>
                             <p id="callbackUrlExample" class="form-text mb-3">
-                                <span class="lang-zh">请粘贴本次授权的完整 URL，包含 <code>code</code> 和 <code>state</code>。格式示例</span>
-                                <span class="lang-en">Paste the full URL from this attempt, including <code>code</code> and <code>state</code>. Example format</span>
+                                <span class="lang-zh">请粘贴复制的完整链接（以 <code>giffgaff://auth/callback/</code> 开头），示例：</span>
+                                <span class="lang-en">Paste the full link you copied (starting with <code>giffgaff://auth/callback/</code>). Example:</span>
                                 <code class="d-block text-break">giffgaff://auth/callback/?code=EXAMPLE&amp;state=EXAMPLE</code>
                             </p>
 
                             <div class="btn-group">
                                 <button id="processCallbackBtn" class="btn btn-primary">
                                     <i class="fas fa-check me-2"></i>
-                                    <span class="lang-zh">处理回调</span>
-                                    <span class="lang-en">Process callback</span>
+                                    <span class="lang-zh">确认登录</span>
+                                    <span class="lang-en">Complete sign-in</span>
                                 </button>
                             </div>
 
@@ -472,15 +472,15 @@
                 </div>
                 <div class="card-body">
                     <p class="mb-4 step-prompt">
-                        我们需要发送验证码到您的邮箱或手机进行身份验证：
+                        选择接收方式并发送 6 位验证码：
                     </p>
 
                     <div class="row g-3 align-items-end mb-2">
                         <div class="col-sm-6">
                             <label for="mfaChannelSelect" class="form-label">验证码接收方式</label>
                             <select id="mfaChannelSelect" class="form-select">
-                                <option value="EMAIL" selected>邮箱（EMAIL）</option>
-                                <option value="TEXT">短信（TEXT）</option>
+                                <option value="EMAIL" selected>注册邮箱</option>
+                                <option value="TEXT">当前手机短信</option>
                             </select>
                         </div>
                     </div>
@@ -506,7 +506,7 @@
 
                         <div class="btn-group">
                             <button id="verifyEmailBtn" class="btn btn-primary">
-                                <i class="fas fa-check me-2"></i> 验证验证码
+                                <i class="fas fa-check me-2"></i> 确认验证
                             </button>
                         </div>
 
@@ -613,7 +613,7 @@
                                 <div style="min-width:260px;">
                                     <label for="smsInlineChannel" class="form-label">验证码接收方式</label>
                                     <select id="smsInlineChannel" class="form-select">
-                                        <option value="TEXT" selected>短信（TEXT）</option>
+                                        <option value="TEXT" selected>当前号码短信</option>
                                     </select>
                                 </div>
                                 <div>
@@ -646,16 +646,16 @@
                         <div class="card card-body mt-3">
                             <div class="alert alert-info">
                                 <i class="fas fa-info-circle me-2"></i>
-                                <span class="lang-zh">此选项适用于在官方 Giffgaff App 已完成 10 英镑付款，但 App 未成功生成 eSIM 的用户。将直接拉取账户上现存的 eSIM 并生成二维码（无需 reserveESim / swapSim）。</span>
-                                <span class="lang-en">Use this option if you have already paid £10 in the official Giffgaff app but did not receive an eSIM. We will fetch any existing eSIM on the account directly and generate a QR code (no reserveESim / swapSim).</span>
+                                <span class="lang-zh">此选项适用于在官方 Giffgaff App 已完成 10 英镑付款，但 App 未成功生成 eSIM 的用户，将直接读取您账号中已有的 eSIM 并生成二维码。</span>
+                                <span class="lang-en">Use this option if you have already paid £10 in the official Giffgaff app but did not receive an eSIM. We will retrieve your existing eSIM and generate a QR code directly.</span>
                             </div>
                             <div class="alert alert-warning py-2 px-3 mb-3" style="font-size: 0.82rem; border-left: 3px solid #f72585;">
                                 <i class="fas fa-exclamation-triangle me-1" style="color: #f72585;"></i>
                                 <span class="lang-zh" style="color: #6c3a00;">
-                                    ⚠️ 作者因条件不符未能实测此功能。如使用中遇到问题，请打开浏览器开发者工具（F12 → Console），复制完整日志后<a href="https://github.com/Silentely/eSIM-Tools/issues" target="_blank" rel="noopener noreferrer" style="color: #d63384; text-decoration: underline;">提交 Issue</a>，非常感谢！
+                                    此功能目前处于测试阶段。如使用中遇到问题，欢迎前往 <a href="https://github.com/Silentely/eSIM-Tools/issues" target="_blank" rel="noopener noreferrer" style="color: #d63384; text-decoration: underline;">GitHub 反馈</a>，非常感谢！
                                 </span>
                                 <span class="lang-en" style="color: #6c3a00;">
-                                    ⚠️ This feature could not be fully tested by the author. If you encounter issues, please open the browser console (F12 → Console), copy the full log, and <a href="https://github.com/Silentely/eSIM-Tools/issues" target="_blank" rel="noopener noreferrer" style="color: #d63384; text-decoration: underline;">open an Issue</a>. Thank you!
+                                    This feature is currently in beta. If you run into any issues, feel free to <a href="https://github.com/Silentely/eSIM-Tools/issues" target="_blank" rel="noopener noreferrer" style="color: #d63384; text-decoration: underline;">report them on GitHub</a>. Thank you!
                                 </span>
                             </div>
                             <button id="directFetchPullBtn" class="btn btn-info">
@@ -764,7 +764,7 @@
                 <div class="card-body">
                     <div class="btn-group">
                         <button id="getESimTokenBtn" class="btn btn-primary">
-                            <i class="fas fa-download me-2"></i> 获取eSIM Token
+                            <i class="fas fa-download me-2"></i> 获取安装二维码
                         </button>
                     </div>
 

@@ -9,6 +9,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 15px 0;
+    gap: 12px;
 }
 
 .header-buttons {
@@ -23,6 +24,7 @@
     text-decoration: none;
     color: inherit;
     cursor: pointer;
+    flex-shrink: 0;
 }
 
 .logo-container:hover .app-title {
@@ -43,6 +45,7 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
+    white-space: nowrap;
 }
 
 /* ===== 按钮样式 ===== */
@@ -100,7 +103,6 @@
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     text-decoration: none;
     border: 1px solid rgba(51, 51, 51, 0.3);
-    margin-left: 10px;
     white-space: nowrap;
     flex-shrink: 0;
 }

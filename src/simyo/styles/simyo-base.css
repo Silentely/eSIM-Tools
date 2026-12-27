@@ -36,6 +36,7 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 15px 0;
+    gap: 12px;
 }
 
 .logo-container {
@@ -44,6 +45,7 @@ body {
     text-decoration: none;
     color: inherit;
     cursor: pointer;
+    flex-shrink: 0;
 }
 
 .logo-container:hover .app-title {
@@ -64,6 +66,7 @@ body {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
+    white-space: nowrap;
 }
 
 .header-buttons {

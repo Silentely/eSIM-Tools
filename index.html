@@ -785,11 +785,11 @@
                     <span class="tool-description-text">已有 Giffgaff 号码转 eSIM、更换设备或已付 £10 直取二维码</span>
                 </p>
                 <ul class="tool-features">
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>官方 OAuth 安全登录</span></li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>官网授权安全登录</span></li>
                     <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>邮件 / 短信验证码验证</span></li>
                     <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>支持转 eSIM 与换设备</span></li>
                     <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>自动生成 eSIM 二维码</span></li>
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>支持复制 LPA 手动安装</span></li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>支持复制安装代码手动添加</span></li>
                 </ul>
                 <a href="/giffgaff" class="tool-btn" aria-describedby="giffgaff-desc">
                     <i class="fas fa-arrow-right" aria-hidden="true"></i><span>使用 Giffgaff 工具</span>
@@ -810,7 +810,7 @@
                     <span class="tool-description-text">已有 Simyo NL 号码办理设备更换、邮箱验证与生成二维码</span>
                 </p>
                 <ul class="tool-features">
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>账号密码与登录 MFA 验证</span></li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>账号密码与登录二次验证</span></li>
                     <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>设备更换完整流程</span></li>
                     <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>邮箱验证码确认换机</span></li>
                     <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>一键生成二维码</span></li>
@@ -847,11 +847,11 @@
                     <h3>Giffgaff eSIM 激活流程</h3>
                     <ol class="tutorial-steps">
                         <li>点击「使用 Giffgaff 工具」进入工具页面</li>
-                        <li>使用 Giffgaff 账号完成 OAuth 登录授权</li>
-                        <li>输入邮箱验证码完成身份验证</li>
-                        <li>完成 MFA 多因素认证（如已启用）</li>
-                        <li>查询会员资格并选择 eSIM 操作</li>
-                        <li>获取 eSIM 下载码或扫描 QR 码激活</li>
+                        <li>登录您的 Giffgaff 官网账号并完成授权</li>
+                        <li>通过注册邮箱或短信验证码验证身份</li>
+                        <li>核对当前号码状态</li>
+                        <li>选择转 eSIM、换设备或直取 eSIM</li>
+                        <li>生成二维码并用手机扫码安装</li>
                     </ol>
                     <p class="tutorial-note"><i class="fas fa-clock" aria-hidden="true"></i> 激活时间窗口：UK 时间 4:30am - 9:30pm</p>
                 </div>
@@ -859,12 +859,12 @@
                     <h3>Simyo eSIM 管理流程</h3>
                     <ol class="tutorial-steps">
                         <li>点击「使用 Simyo 工具」进入工具页面</li>
-                        <li>使用 Simyo 手机号和密码登录（如开启登录 MFA，按提示输入短信或邮箱验证码）</li>
+                        <li>使用 Simyo 手机号和密码登录（若开启登录二次验证，按提示输入短信或邮箱验证码）</li>
                         <li>获取现有 eSIM，或在页面内申请设备更换</li>
                         <li>通过注册邮箱收到的 6 位验证码确认设备更换</li>
-                        <li>确认新设备并生成 eSIM 配置</li>
+                        <li>扫码安装 eSIM，完成后点击确认安装</li>
                     </ol>
-                    <p class="tutorial-note"><i class="fas fa-info-circle" aria-hidden="true"></i> 本工具支持生成 eSIM QR 码，简化激活流程</p>
+                    <p class="tutorial-note"><i class="fas fa-info-circle" aria-hidden="true"></i> 支持直接生成安装二维码，无需依赖官方 App</p>
                 </div>
             </div>
         </section>
@@ -884,17 +884,17 @@
                     <tbody>
                         <tr>
                             <td>操作平台</td>
-                            <td><i class="fas fa-check text-success"></i> 浏览器 Web 端</td>
+                            <td><i class="fas fa-check text-success"></i> 网页浏览器直接使用</td>
                             <td>仅移动端 App</td>
                         </tr>
                         <tr>
-                            <td>QR 码生成</td>
+                            <td>扫码安装</td>
                             <td><i class="fas fa-check text-success"></i> 自动生成</td>
                             <td>Simyo 不支持（本工具可生成）</td>
                         </tr>
                         <tr>
                             <td>认证方式</td>
-                            <td>OAuth 2.0 PKCE</td>
+                            <td>官网授权登录</td>
                             <td>App 内置登录</td>
                         </tr>
                         <tr>
@@ -919,7 +919,7 @@
                 <div class="region-card">
                     <h3><i class="fas fa-clock" aria-hidden="true"></i> Giffgaff</h3>
                     <p>激活时间窗口：<strong>UK 时间 4:30am - 9:30pm</strong></p>
-                    <p>请在非工作时间内尝试激活可能失败</p>
+                    <p>非服务时间内尝试操作可能失败</p>
                 </div>
                 <div class="region-card">
                     <h3><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Simyo</h3>
@@ -929,33 +929,33 @@
             </div>
         </section>
 
-        <!-- 技术术语解释 -->
+        <!-- 常见名词说明 -->
         <section class="info-section reveal" aria-labelledby="glossary-title">
-            <h2 id="glossary-title" class="section-title"><i class="fas fa-book" aria-hidden="true"></i> <span class="glossary-title-text">技术术语说明</span></h2>
+            <h2 id="glossary-title" class="section-title"><i class="fas fa-book" aria-hidden="true"></i> <span class="glossary-title-text">常见名词说明</span></h2>
             <div class="glossary-grid">
                 <div class="glossary-item">
-                    <p class="glossary-term">OAuth 2.0 PKCE</p>
-                    <p class="glossary-desc">一种安全的授权协议，允许第三方应用在无需存储密钥的情况下访问用户数据</p>
-                </div>
-                <div class="glossary-item">
-                    <p class="glossary-term">GraphQL</p>
-                    <p class="glossary-desc">一种 API 查询语言，比 REST 更灵活高效地获取所需数据</p>
-                </div>
-                <div class="glossary-item">
-                    <p class="glossary-term">LPA String</p>
-                    <p class="glossary-desc">本地配置文件激活字符串，包含 eSIM 下载所需的服务器地址和激活码</p>
-                </div>
-                <div class="glossary-item">
-                    <p class="glossary-term">SM-DP+</p>
-                    <p class="glossary-desc">订阅管理数据准备服务器，负责安全地存储和分发 eSIM 配置文件</p>
-                </div>
-                <div class="glossary-item">
-                    <p class="glossary-term">MFA</p>
-                    <p class="glossary-desc">多因素认证，通过多种方式验证用户身份，提高账户安全性</p>
+                    <p class="glossary-term">eSIM</p>
+                    <p class="glossary-desc">内置在手机里的电子 SIM 卡，扫码即可写入号码，无需插实体卡</p>
                 </div>
                 <div class="glossary-item">
                     <p class="glossary-term">EID</p>
-                    <p class="glossary-desc">eSIM 的唯一标识号码，可在拨号盘输入 *#06# 查看</p>
+                    <p class="glossary-desc">手机 eSIM 芯片的识别号，在拨号盘输入 *#06# 能看到即表示支持 eSIM</p>
+                </div>
+                <div class="glossary-item">
+                    <p class="glossary-term">安装代码（LPA）</p>
+                    <p class="glossary-desc">以 LPA: 开头的激活文本，不方便扫码时可复制后在手机设置中手动输入</p>
+                </div>
+                <div class="glossary-item">
+                    <p class="glossary-term">激活码 / SSN</p>
+                    <p class="glossary-desc">运营商分配给新 eSIM 的卡号与激活凭证，换卡流程中由工具自动获取</p>
+                </div>
+                <div class="glossary-item">
+                    <p class="glossary-term">二次验证（MFA）</p>
+                    <p class="glossary-desc">登录或换卡时发到短信或邮箱的 6 位数字验证码，用来确认是本人操作</p>
+                </div>
+                <div class="glossary-item">
+                    <p class="glossary-term">服务窗口</p>
+                    <p class="glossary-desc">Giffgaff 官方仅在英国时间 04:30–21:30 开放换卡，其余时段暂不受理</p>
                 </div>
             </div>
         </section>
@@ -966,7 +966,7 @@
             <div class="faq-list">
                 <details class="faq-item">
                     <summary>Simyo 无法接收验证码怎么办？</summary>
-                    <p>Simyo 设备更换验证码发送至注册邮箱（请同时检查垃圾箱）；登录 MFA 可能通过短信或邮箱发送。如仍未收到，请确认账号绑定信息或联系运营商。</p>
+                    <p>Simyo 设备更换验证码发送至注册邮箱（请同时检查垃圾箱）；登录二次验证可能通过短信或邮箱发送。如仍未收到，请确认账号绑定信息或联系运营商。</p>
                 </details>
                 <details class="faq-item">
                     <summary>eSIM 激活需要多长时间？</summary>

@@ -38,8 +38,8 @@
                     <span class="lang-en">Prepare giffgaff authorization</span>
                 </h1>
                 <p class="prepare-subtitle">
-                    <span class="lang-zh">保持原 eSIM-Tools 标签页打开，稍后要切回去粘贴回调。</span>
-                    <span class="lang-en">Keep the original eSIM-Tools tab open so you can paste the callback there.</span>
+                    <span class="lang-zh">保持原工具页打开，稍后要切回去粘贴授权链接。</span>
+                    <span class="lang-en">Keep the original tool tab open so you can paste the authorization link there.</span>
                 </p>
             </header>
 
@@ -54,7 +54,7 @@
                             </h2>
                             <p class="prepare-step-desc">
                                 <span class="lang-zh">按 <kbd>F12</kbd> 或右键「检查」，切到 <strong>网络（Network）</strong> 并选中筛选 <strong>「全部 / All」</strong>。</span>
-                                <span class="lang-en">Press <kbd>F12</kbd> or right-click “Inspect”, open <strong>Network</strong>, and select the <strong>All</strong> filter.</span>
+                                <span class="lang-en">Press <kbd>F12</kbd> or right-click "Inspect", open <strong>Network</strong>, and select the <strong>All</strong> filter.</span>
                             </p>
                             <div class="prepare-action-box">
                                 <a id="continueAuthorization" class="prepare-cta" rel="noreferrer">
@@ -76,8 +76,8 @@
                         <span class="prepare-step-num" aria-hidden="true">2</span>
                         <div class="prepare-step-body">
                             <h2 class="prepare-step-title">
-                                <span class="lang-zh">复制回调请求 URL</span>
-                                <span class="lang-en">Copy the callback Request URL</span>
+                                <span class="lang-zh">复制授权返回链接</span>
+                                <span class="lang-en">Copy the authorization link</span>
                             </h2>
                             <p class="prepare-step-desc">
                                 <span class="lang-zh">在网络列表中找到 <code>callback/?code=…</code> 行，复制其完整地址：</span>
@@ -120,8 +120,8 @@
                                 <span class="lang-en">Return, paste, and process</span>
                             </h2>
                             <p class="prepare-step-desc">
-                                <span class="lang-zh">切回原来的 eSIM-Tools 标签页，粘贴完整回调 URL，点击「处理回调」。</span>
-                                <span class="lang-en">Switch back to the original eSIM-Tools tab, paste the full callback URL, and click “Process callback”.</span>
+                                <span class="lang-zh">切回原来的工具页，粘贴完整链接，点击「确认登录」。</span>
+                                <span class="lang-en">Switch back to the original tool tab, paste the full link, and click "Complete sign-in".</span>
                             </p>
                         </div>
                     </li>
@@ -141,7 +141,7 @@
                         <ul class="prepare-troubleshoot-list">
                             <li>
                                 <span class="lang-zh"><strong>跳转提示 Cookie 过多。</strong>在浏览器设置的「Cookie 与网络数据」中搜索 <code>giffgaff.com</code>，删除该站点及相关子域名的 Cookie。重新登录 giffgaff 官网，再回原 eSIM-Tools 标签页重新开始 OAuth 登录。</span>
-                                <span class="lang-en"><strong>The redirect reports too many cookies.</strong> In your browser’s cookie and site data settings, search for <code>giffgaff.com</code> and remove cookies for that site and its related subdomains. Sign in to giffgaff again, then restart OAuth from the original eSIM-Tools tab.</span>
+                                <span class="lang-en"><strong>The redirect reports too many cookies.</strong> In your browser's cookie and site data settings, search for <code>giffgaff.com</code> and remove cookies for that site and its related subdomains. Sign in to giffgaff again, then restart OAuth from the original eSIM-Tools tab.</span>
                             </li>
                             <li>
                                 <span class="lang-zh">可改在 <code>authorize</code> 的 <code>303</code> 响应中复制 <strong>响应标头 → <code>Location</code></strong>（Response Headers → Location）。</span>
@@ -162,8 +162,8 @@
                     <path d="M8 6.5v3M8 11.5h.01"/>
                 </svg>
                 <span>
-                    <span class="lang-zh">缺少此次授权的参数。请回到 eSIM-Tools 标签页，重新点击「开始 OAuth 登录」。</span>
-                    <span class="lang-en">This authorization request is missing its parameters. Return to the eSIM-Tools tab and click “Start OAuth login” again.</span>
+                    <span class="lang-zh">授权信息已失效，请回到原工具页重新点击「开始官网授权登录」。</span>
+                    <span class="lang-en">Authorization details have expired. Return to the tool tab and click "Sign in via giffgaff" again.</span>
                 </span>
             </p>
 

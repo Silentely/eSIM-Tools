@@ -98,7 +98,10 @@ export async function initHomeStats() {
   const validGiffgaff = typeof stats.giffgaff === 'number' && isFinite(stats.giffgaff) && stats.giffgaff >= 0;
   const validSimyo = typeof stats.simyo === 'number' && isFinite(stats.simyo) && stats.simyo >= 0;
 
-  if (overviewEl) overviewEl.hidden = !validTotal;
+  if (overviewEl) {
+    overviewEl.hidden = !validTotal;
+    if (validTotal) overviewEl.classList.add('show');
+  }
   if (giffgaffBadgeEl) giffgaffBadgeEl.hidden = !validGiffgaff;
   if (simyoBadgeEl) simyoBadgeEl.hidden = !validSimyo;
 
@@ -112,11 +115,11 @@ export async function initHomeStats() {
     const cancel = animateCount(totalNumberEl, stats.total);
     activeAnimators.add(cancel);
   }
-  if (giffgaffNumberEl) {
+  if (giffgaffNumberEl && validGiffgaff) {
     const cancel = animateCount(giffgaffNumberEl, stats.giffgaff);
     activeAnimators.add(cancel);
   }
-  if (simyoNumberEl) {
+  if (simyoNumberEl && validSimyo) {
     const cancel = animateCount(simyoNumberEl, stats.simyo);
     activeAnimators.add(cancel);
   }

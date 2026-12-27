@@ -602,12 +602,12 @@ export class UIController {
             // 调整顺序：LPA 文本优先，二维码可以慢慢加载
             this.elements.esimInfo.innerHTML = `
             <div class="mb-3">
-                <h5 class="text-primary">${tl('LPA字符串')}</h5>
+                <h5 class="text-primary">${tl('手动安装代码（LPA）')}</h5>
                 <p class="text-break"><small>${state.lpaString}</small></p>
             </div>
             <div class="btn-group mt-3 w-100">
                 <button id="copyLpaBtn" class="btn btn-outline-dark">
-                    <i class="fas fa-copy me-2"></i>${tl('复制 LPA 字符串')}
+                    <i class="fas fa-copy me-2"></i>${tl('复制安装代码')}
                 </button>
                 <button id="downloadQrBtn" class="btn btn-primary">
                     <i class="fas fa-download me-2"></i>${tl('下载二维码')}

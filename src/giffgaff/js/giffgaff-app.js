@@ -745,7 +745,7 @@ class GiffgaffApp {
             Logger.error('[Giffgaff] OAuth 登录失败:', error.message, error);
             uiController.showStatus(elements.oauthStatus, t('giffgaff.app.error.oauthPrepare', { message: error.message }), "error");
         } finally {
-            elements.oauthLoginBtn.innerHTML = `<i class="fas fa-sign-in-alt me-2"></i> ${tl('开始 OAuth 登录')}`;
+            elements.oauthLoginBtn.innerHTML = `<i class="fas fa-sign-in-alt me-2"></i> ${tl('开始官网授权登录')}`;
             elements.oauthLoginBtn.disabled = false;
         }
     }
@@ -788,7 +788,7 @@ class GiffgaffApp {
             Logger.error('[Giffgaff] OAuth 回调处理失败:', error.message, error);
             uiController.showStatus(elements.callbackStatus, t('giffgaff.app.error.oauthCallback', { message: error.message }), "error");
         } finally {
-            elements.processCallbackBtn.innerHTML = `<i class="fas fa-check me-2"></i> ${tl('处理回调')}`;
+            elements.processCallbackBtn.innerHTML = `<i class="fas fa-check me-2"></i> ${tl('确认登录')}`;
             elements.processCallbackBtn.disabled = false;
         }
     }
@@ -941,7 +941,7 @@ class GiffgaffApp {
             Logger.error('[Giffgaff] MFA 验证失败:', error.message, error);
             uiController.showStatus(elements.emailVerifyStatus, t('giffgaff.app.error.mfaVerifyFailed', { message: error.message }), "error");
         } finally {
-            elements.verifyEmailBtn.innerHTML = `<i class="fas fa-check me-2"></i> ${tl('验证验证码')}`;
+            elements.verifyEmailBtn.innerHTML = `<i class="fas fa-check me-2"></i> ${tl('确认验证')}`;
             elements.verifyEmailBtn.disabled = false;
         }
     }
@@ -1276,7 +1276,7 @@ class GiffgaffApp {
             }
         } finally {
             this.activeRequests.delete(requestId);
-            elements.getESimTokenBtn.innerHTML = `<i class="fas fa-download me-2"></i> ${tl('获取eSIM Token')}`;
+            elements.getESimTokenBtn.innerHTML = `<i class="fas fa-download me-2"></i> ${tl('获取安装二维码')}`;
             elements.getESimTokenBtn.disabled = false;
         }
     }
