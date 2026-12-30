@@ -1,16 +1,16 @@
 /**
  * WebMCP 支持
  * 通过 document.modelContext.registerTool()（Chrome）向 AI Agent 暴露站点工具，
- * 旧版 polyfill 回退到 navigator.modelContext.provideContext()
- * 文档: https://webmachinelearning.github.io/webmcp/
+ * 兼容旧版 Chrome 和 polyfill 的 navigator.modelContext
+ * 文档: https://developer.chrome.com/docs/ai/webmcp/updates
  */
 
 (function initWebMCP() {
-  // 检查 WebMCP API 是否可用：Chrome 只在 document 上提供 modelContext，
-  // 按注册能力选择，避免 document 上的不完整实现屏蔽 navigator 回退
-  const findContext = method => [document.modelContext, navigator.modelContext]
-    .find(ctx => ctx && typeof ctx[method] === 'function');
-  const modelContext = findContext('registerTool') || findContext('provideContext');
+  // 旧版 Chrome 使用 unregisterTool，还不支持用 signal 撤销注册，保留其批量注册路径。
+  const contexts = [document.modelContext, navigator.modelContext];
+  const registerContext = contexts.find(ctx => typeof ctx?.registerTool === 'function' &&
+    !(typeof ctx.unregisterTool === 'function' && typeof ctx.provideContext === 'function'));
+  const modelContext = registerContext || contexts.find(ctx => typeof ctx?.provideContext === 'function');
   if (!modelContext) {
     return;
   }
@@ -98,18 +98,18 @@
 
   // 注册 WebMCP 上下文
   try {
-    if (typeof modelContext.registerTool === 'function') {
+    if (registerContext) {
       // registerTool 遇到已注册的同名工具会失败，先注销上一次注册的工具
       if (window.__esimToolsWebMcp) {
         window.__esimToolsWebMcp.abort();
       }
       const controller = new AbortController();
       window.__esimToolsWebMcp = controller;
-      // registerTool 返回 Promise，失败不会进入下面的 catch；任一工具失败时撤销本次注册，避免只暴露部分工具
-      new Promise(resolve => {
-        resolve(Promise.all(tools.map(tool => modelContext.registerTool(tool, { signal: controller.signal }))));
-      }).then(() => {
-        console.log('[WebMCP] 工具注册成功');
+      // 单独将每个调用的同步异常转换为拒绝，确保 Promise.all 能处理整批结果。
+      Promise.all(tools.map(async tool => registerContext.registerTool(tool, { signal: controller.signal }))).then(() => {
+        if (!controller.signal.aborted) {
+          console.log('[WebMCP] 工具注册成功');
+        }
       }).catch(err => {
         if (controller.signal.aborted) {
           return; // 已被新的注册替换

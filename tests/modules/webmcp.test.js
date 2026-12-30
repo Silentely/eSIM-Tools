@@ -1,4 +1,10 @@
-describe('WebMCP context selection', () => {
+describe('WebMCP registration', () => {
+  const toolNames = [
+    'giffgaff-esim-manage',
+    'simyo-esim-manage',
+    'check-esim-compatibility'
+  ];
+
   const setContext = (target, value) => {
     Object.defineProperty(target, 'modelContext', { value, configurable: true });
   };
@@ -9,31 +15,108 @@ describe('WebMCP context selection', () => {
     });
   };
 
+  const flushRegistration = () => new Promise(resolve => setTimeout(resolve, 0));
+
+  beforeEach(() => {
+    jest.spyOn(console, 'log').mockImplementation(() => {});
+    jest.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+
   afterEach(() => {
+    window.__esimToolsWebMcp?.abort();
     delete document.modelContext;
     delete navigator.modelContext;
     delete window.__esimToolsWebMcp;
+    jest.restoreAllMocks();
   });
 
-  test('falls back to navigator when document.modelContext has no registration method', () => {
+  test('falls back to navigator when document.modelContext has no registration method', async () => {
     const registerTool = jest.fn().mockResolvedValue(undefined);
     setContext(document, {});
     setContext(navigator, { registerTool });
 
     loadWebMCP();
+    await flushRegistration();
 
     expect(registerTool).toHaveBeenCalledTimes(3);
   });
 
-  test('prefers document.modelContext when both contexts support registerTool', () => {
+  test('prefers document.modelContext when both contexts support registerTool', async () => {
     const documentRegister = jest.fn().mockResolvedValue(undefined);
     const navigatorRegister = jest.fn().mockResolvedValue(undefined);
     setContext(document, { registerTool: documentRegister });
     setContext(navigator, { registerTool: navigatorRegister });
 
     loadWebMCP();
+    await flushRegistration();
 
     expect(documentRegister).toHaveBeenCalledTimes(3);
     expect(navigatorRegister).not.toHaveBeenCalled();
+  });
+
+  test('preserves bulk registration for a provideContext-only polyfill', () => {
+    const provideContext = jest.fn();
+    setContext(document, {});
+    setContext(navigator, { provideContext });
+
+    loadWebMCP();
+
+    expect(provideContext).toHaveBeenCalledTimes(1);
+    expect(provideContext.mock.calls[0][0].tools.map(tool => tool.name)).toEqual(toolNames);
+  });
+
+  test('keeps the bulk API on older Chrome versions without signal-based cleanup', () => {
+    const provideContext = jest.fn();
+    const registerTool = jest.fn();
+    setContext(navigator, { provideContext, registerTool, unregisterTool: jest.fn() });
+
+    loadWebMCP();
+    loadWebMCP();
+
+    expect(provideContext).toHaveBeenCalledTimes(2);
+    expect(registerTool).not.toHaveBeenCalled();
+  });
+
+  test('replaces a pending registration batch without duplicates or stale success logs', async () => {
+    const registered = new Set();
+    const completions = [];
+    const registerTool = jest.fn(({ name }, { signal }) => {
+      if (registered.has(name)) {
+        throw new Error(`Duplicate tool: ${name}`);
+      }
+      registered.add(name);
+      signal.addEventListener('abort', () => registered.delete(name));
+      return new Promise(resolve => completions.push(resolve));
+    });
+    setContext(document, { registerTool });
+
+    loadWebMCP();
+    expect([...registered]).toEqual(toolNames);
+    loadWebMCP();
+    expect([...registered]).toEqual(toolNames);
+    expect(registerTool).toHaveBeenCalledTimes(6);
+    completions.forEach(resolve => resolve());
+    await flushRegistration();
+
+    expect(console.log).toHaveBeenCalledTimes(1);
+    expect(console.warn).not.toHaveBeenCalled();
+  });
+
+  test('rolls back registered tools when the same batch rejects and throws', async () => {
+    const cleanup = jest.fn();
+    const registerTool = jest.fn()
+      .mockImplementationOnce((tool, { signal }) => {
+        signal.addEventListener('abort', cleanup);
+      })
+      .mockRejectedValueOnce(new Error('Registration rejected'))
+      .mockImplementationOnce(() => { throw new Error('Invalid tool'); });
+    setContext(document, { registerTool });
+
+    loadWebMCP();
+    await flushRegistration();
+
+    expect(cleanup).toHaveBeenCalledTimes(1);
+    expect(console.warn).toHaveBeenCalledTimes(1);
+    expect(console.log).not.toHaveBeenCalled();
   });
 });
