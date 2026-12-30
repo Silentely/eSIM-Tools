@@ -96,13 +96,25 @@
   // 注册 WebMCP 上下文
   try {
     if (typeof modelContext.registerTool === 'function') {
-      // registerTool 遇到已注册的同名工具会抛错，先注销上一次注册的工具
+      // registerTool 遇到已注册的同名工具会失败，先注销上一次注册的工具
       if (window.__esimToolsWebMcp) {
         window.__esimToolsWebMcp.abort();
       }
-      window.__esimToolsWebMcp = new AbortController();
-      const { signal } = window.__esimToolsWebMcp;
-      tools.forEach(tool => modelContext.registerTool(tool, { signal }));
+      const controller = new AbortController();
+      window.__esimToolsWebMcp = controller;
+      // registerTool 返回 Promise，失败不会进入下面的 catch；任一工具失败时撤销本次注册，避免只暴露部分工具
+      new Promise(resolve => {
+        resolve(Promise.all(tools.map(tool => modelContext.registerTool(tool, { signal: controller.signal }))));
+      }).then(() => {
+        console.log('[WebMCP] 工具注册成功');
+      }).catch(err => {
+        if (controller.signal.aborted) {
+          return; // 已被新的注册替换
+        }
+        controller.abort();
+        console.warn('[WebMCP] 注册失败:', err && err.message);
+      });
+      return;
     } else if (typeof modelContext.provideContext === 'function') {
       modelContext.provideContext({
         name: 'eSIM Tools',
