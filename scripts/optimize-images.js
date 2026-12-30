@@ -48,21 +48,21 @@ async function optimizeImage(inputPath, outputPath, format, options = {}) {
       const outputStats = await stat(outputPath);
       if (outputStats.mtime > inputStats.mtime) {
         BuildLogger.log(`⏭️  跳过已优化: ${path.basename(outputPath)}`);
-        return true;
+        return { success: true, skipped: true };
       }
     }
 
     const image = sharp(inputPath);
-    
+
     // Get image metadata for size validation
     const metadata = await image.metadata();
-    
+
     // Apply format-specific optimizations
     switch (format) {
       case 'jpeg':
         await image
-          .jpeg({ 
-            quality: options.quality || config.formats.jpeg.quality, 
+          .jpeg({
+            quality: options.quality || config.formats.jpeg.quality,
             progressive: true,
             mozjpeg: true // Use mozjpeg for better compression
           })
@@ -70,8 +70,8 @@ async function optimizeImage(inputPath, outputPath, format, options = {}) {
         break;
       case 'png':
         await image
-          .png({ 
-            compressionLevel: 9, 
+          .png({
+            compressionLevel: 9,
             progressive: true,
             adaptiveFiltering: true
           })
@@ -79,8 +79,8 @@ async function optimizeImage(inputPath, outputPath, format, options = {}) {
         break;
       case 'webp':
         await image
-          .webp({ 
-            quality: options.quality || config.formats.webp.quality, 
+          .webp({
+            quality: options.quality || config.formats.webp.quality,
             effort: 6,
             smartSubsample: true
           })
@@ -89,12 +89,12 @@ async function optimizeImage(inputPath, outputPath, format, options = {}) {
       default:
         await image.toFile(outputPath);
     }
-    
+
     // Calculate compression savings
     const inputSize = (await stat(inputPath)).size;
     const outputSize = (await stat(outputPath)).size;
     const savings = ((inputSize - outputSize) / inputSize * 100).toFixed(1);
-    
+
     BuildLogger.success(` 优化完成: ${path.basename(inputPath)} -> ${format.toUpperCase()} (节省 ${savings}%)`);
     return { success: true, inputSize, outputSize, savings };
   } catch (error) {
@@ -106,31 +106,31 @@ async function optimizeImage(inputPath, outputPath, format, options = {}) {
 // 生成多种格式 (with parallel processing)
 async function generateMultipleFormats(inputPath, filename) {
   const baseName = path.parse(filename).name;
-  
+
   // Check file size threshold
   const fileStats = await stat(inputPath);
   if (fileStats.size < config.minFileSize) {
     BuildLogger.log(`⏭️  跳过小文件: ${filename} (${fileStats.size} bytes)`);
     return [];
   }
-  
+
   // Generate formats in parallel
   const formatPromises = [];
-  
+
   // Generate JPEG version
   const jpegPath = path.join(config.outputDir, `${baseName}.jpg`);
   formatPromises.push(optimizeImage(inputPath, jpegPath, 'jpeg'));
-  
+
   // Generate WebP version
   const webpPath = path.join(config.outputDir, `${baseName}.webp`);
   formatPromises.push(optimizeImage(inputPath, webpPath, 'webp'));
-  
+
   // Generate PNG version (if original is PNG)
   if (path.extname(filename).toLowerCase() === '.png') {
     const pngPath = path.join(config.outputDir, `${baseName}.png`);
     formatPromises.push(optimizeImage(inputPath, pngPath, 'png'));
   }
-  
+
   const results = await Promise.all(formatPromises);
   return results;
 }
@@ -138,21 +138,21 @@ async function generateMultipleFormats(inputPath, filename) {
 // 生成缩略图 (with better error recovery)
 async function generateThumbnails(inputPath, filename) {
   const baseName = path.parse(filename).name;
-  
+
   try {
     const image = sharp(inputPath);
     const metadata = await image.metadata();
-    
+
     // Skip if image is already smaller than thumbnail size
-    if (metadata.width <= config.sizes.thumbnail.width && 
+    if (metadata.width <= config.sizes.thumbnail.width &&
         metadata.height <= config.sizes.thumbnail.height) {
       BuildLogger.log(`⏭️  跳过缩略图生成: ${filename} (已足够小)`);
       return { success: true, skipped: true };
     }
-    
+
     // Generate thumbnail
     const thumbnailPath = path.join(config.outputDir, `${baseName}-thumb.jpg`);
-    
+
     // Check if thumbnail already exists and is newer
     if (fs.existsSync(thumbnailPath)) {
       const inputStats = await stat(inputPath);
@@ -162,7 +162,7 @@ async function generateThumbnails(inputPath, filename) {
         return { success: true, skipped: true };
       }
     }
-    
+
     await sharp(inputPath)
       .resize(config.sizes.thumbnail.width, config.sizes.thumbnail.height, {
         fit: 'cover',
@@ -170,7 +170,7 @@ async function generateThumbnails(inputPath, filename) {
       })
       .jpeg({ quality: 80, progressive: true })
       .toFile(thumbnailPath);
-    
+
     BuildLogger.success(` 缩略图生成: ${path.basename(thumbnailPath)}`);
     return { success: true, skipped: false };
   } catch (error) {
@@ -185,7 +185,7 @@ function generateManifest() {
     generated: new Date().toISOString(),
     images: []
   };
-  
+
   if (fs.existsSync(config.outputDir)) {
     const files = fs.readdirSync(config.outputDir);
     files.forEach(file => {
@@ -199,7 +199,7 @@ function generateManifest() {
       }
     });
   }
-  
+
   const manifestPath = path.join(config.outputDir, 'manifest.json');
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
   BuildLogger.log(`📋 图片清单已生成: ${manifestPath}`);
@@ -213,29 +213,31 @@ async function processImagesInBatches(imageFiles) {
     skipped: 0,
     totalSavings: 0
   };
-  
+
   // Process in batches to avoid memory issues
   for (let i = 0; i < imageFiles.length; i += config.maxConcurrent) {
     const batch = imageFiles.slice(i, i + config.maxConcurrent);
-    
+
     await Promise.all(batch.map(async (filename) => {
       const inputPath = path.join(config.inputDir, filename);
       BuildLogger.log(`\n🔄 处理: ${filename}`);
-      
+
       try {
         // Generate multiple formats
         const formatResults = await generateMultipleFormats(inputPath, filename);
         formatResults.forEach(result => {
-          if (result && result.success) {
+          if (result?.skipped) {
+            results.skipped++;
+          } else if (result?.success) {
             results.successful++;
             if (result.savings) {
               results.totalSavings += parseFloat(result.savings);
             }
-          } else if (result && !result.success) {
+          } else if (result) {
             results.failed++;
           }
         });
-        
+
         // Generate thumbnails
         const thumbnailResult = await generateThumbnails(inputPath, filename);
         if (thumbnailResult.success) {
@@ -253,7 +255,7 @@ async function processImagesInBatches(imageFiles) {
       }
     }));
   }
-  
+
   return results;
 }
 
@@ -263,39 +265,39 @@ async function optimizeImages() {
   BuildLogger.log(`📁 输入目录: ${config.inputDir}`);
   BuildLogger.log(`📁 输出目录: ${config.outputDir}`);
   BuildLogger.log(`⚡ 并发数: ${config.maxConcurrent}`);
-  
+
   // 确保输出目录存在
   ensureOutputDir();
-  
+
   // 检查输入目录是否存在
   if (!fs.existsSync(config.inputDir)) {
     BuildLogger.warn(`  输入目录不存在，创建示例目录: ${config.inputDir}`);
     fs.mkdirSync(config.inputDir, { recursive: true });
-    
+
     // 创建示例文件
     const examplePath = path.join(config.inputDir, 'example.txt');
     fs.writeFileSync(examplePath, '请将需要优化的图片文件放在此目录中');
     BuildLogger.log(`📝 已创建示例文件: ${examplePath}`);
     return;
   }
-  
+
   const files = fs.readdirSync(config.inputDir);
   const imageFiles = files.filter(isImageFile);
-  
+
   if (imageFiles.length === 0) {
     BuildLogger.warn('  未找到图片文件');
     return;
   }
-  
+
   BuildLogger.log(`📸 找到 ${imageFiles.length} 个图片文件`);
-  
+
   const startTime = Date.now();
   const results = await processImagesInBatches(imageFiles);
   const duration = ((Date.now() - startTime) / 1000).toFixed(2);
-  
+
   // 生成清单
   generateManifest();
-  
+
   BuildLogger.log(`\n🎉 优化完成!`);
   BuildLogger.log(`⏱️  用时: ${duration}秒`);
   BuildLogger.success(` 成功: ${results.successful}`);
@@ -306,9 +308,9 @@ async function optimizeImages() {
     BuildLogger.log(`💾 平均节省空间: ${avgSavings}%`);
   }
   BuildLogger.log(`📁 输出目录: ${config.outputDir}`);
-  
+
   if (results.failed > 0) {
-    BuildLogger.warn(`  有 ${results.failed} 个文件处理失败`);
+    BuildLogger.warn(`  有 ${results.failed} 项图片处理操作失败`);
     process.exit(1);
   }
 }
@@ -366,4 +368,4 @@ if (args.includes('--quality')) {
 optimizeImages().catch(error => {
   console.error('❌ 程序执行失败:', error);
   process.exit(1);
-}); 
+});
