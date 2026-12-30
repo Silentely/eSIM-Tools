@@ -1,12 +1,17 @@
 /**
  * WebMCP 支持
- * 通过 navigator.modelContext.provideContext() 向 AI Agent 暴露站点工具
- * 文档: https://webmachinelearning.github.io/webmcp/
+ * 通过 document.modelContext.registerTool()（Chrome）向 AI Agent 暴露站点工具，
+ * 兼容旧版 Chrome 和 polyfill 的 navigator.modelContext
+ * 文档: https://developer.chrome.com/docs/ai/webmcp/updates
  */
 
 (function initWebMCP() {
-  // 检查 WebMCP API 是否可用
-  if (!navigator.modelContext || typeof navigator.modelContext.provideContext !== 'function') {
+  // 旧版 Chrome 使用 unregisterTool，还不支持用 signal 撤销注册，保留其批量注册路径。
+  const contexts = [document.modelContext, navigator.modelContext];
+  const registerContext = contexts.find(ctx => typeof ctx?.registerTool === 'function' &&
+    !(typeof ctx.unregisterTool === 'function' && typeof ctx.provideContext === 'function'));
+  const modelContext = registerContext || contexts.find(ctx => typeof ctx?.provideContext === 'function');
+  if (!modelContext) {
     return;
   }
 
@@ -93,7 +98,43 @@
 
   // 注册 WebMCP 上下文
   try {
-    navigator.modelContext.provideContext({
+    if (registerContext) {
+      // registerTool 遇到已注册的同名工具会失败，先注销上一次注册的工具
+      if (window.__esimToolsWebMcp) {
+        window.__esimToolsWebMcp.abort();
+      }
+      const controller = new AbortController();
+      window.__esimToolsWebMcp = controller;
+      const usesLegacyCleanup = typeof registerContext.unregisterTool === 'function';
+      // 单独将每个调用的同步异常转换为拒绝，确保 Promise.all 能处理整批结果。
+      const registrations = tools.map(async tool => {
+        if (!usesLegacyCleanup) {
+          return registerContext.registerTool(tool, { signal: controller.signal });
+        }
+        // 过渡版本的 registerTool 同步返回，仅清理本次成功注册的名称。
+        registerContext.registerTool(tool);
+        controller.signal.addEventListener('abort', () => {
+          try {
+            registerContext.unregisterTool(tool.name);
+          } catch (err) {
+            console.warn('[WebMCP] 注销失败:', err.message);
+          }
+        }, { once: true });
+      });
+      Promise.all(registrations).then(() => {
+        if (!controller.signal.aborted) {
+          console.log('[WebMCP] 工具注册成功');
+        }
+      }).catch(err => {
+        if (controller.signal.aborted) {
+          return; // 已被新的注册替换
+        }
+        controller.abort();
+        console.warn('[WebMCP] 注册失败:', err && err.message);
+      });
+      return;
+    }
+    modelContext.provideContext({
       name: 'eSIM Tools',
       description: 'Giffgaff 和 Simyo 的 eSIM 管理工具集',
       url: SITE_URL,
