@@ -6,8 +6,11 @@
  */
 
 (function initWebMCP() {
-  // 检查 WebMCP API 是否可用：Chrome 只在 document 上提供 modelContext
-  const modelContext = document.modelContext || navigator.modelContext;
+  // 检查 WebMCP API 是否可用：Chrome 只在 document 上提供 modelContext，
+  // 按注册能力选择，避免 document 上的不完整实现屏蔽 navigator 回退
+  const findContext = method => [document.modelContext, navigator.modelContext]
+    .find(ctx => ctx && typeof ctx[method] === 'function');
+  const modelContext = findContext('registerTool') || findContext('provideContext');
   if (!modelContext) {
     return;
   }
@@ -115,16 +118,13 @@
         console.warn('[WebMCP] 注册失败:', err && err.message);
       });
       return;
-    } else if (typeof modelContext.provideContext === 'function') {
-      modelContext.provideContext({
-        name: 'eSIM Tools',
-        description: 'Giffgaff 和 Simyo 的 eSIM 管理工具集',
-        url: SITE_URL,
-        tools
-      });
-    } else {
-      return;
     }
+    modelContext.provideContext({
+      name: 'eSIM Tools',
+      description: 'Giffgaff 和 Simyo 的 eSIM 管理工具集',
+      url: SITE_URL,
+      tools
+    });
     console.log('[WebMCP] 工具注册成功');
   } catch (err) {
     console.warn('[WebMCP] 注册失败:', err.message);
