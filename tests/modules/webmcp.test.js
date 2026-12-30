@@ -77,6 +77,33 @@ describe('WebMCP registration', () => {
     expect(registerTool).not.toHaveBeenCalled();
   });
 
+  test('uses unregisterTool when the browser has neither bulk registration nor signal support', async () => {
+    const registered = new Set([toolNames[1]]);
+    const registerTool = jest.fn(({ name }) => {
+      if (registered.has(name)) {
+        throw new Error(`Duplicate tool: ${name}`);
+      }
+      registered.add(name);
+    });
+    const unregisterTool = jest.fn(name => registered.delete(name));
+    setContext(navigator, { registerTool, unregisterTool });
+
+    loadWebMCP();
+    await flushRegistration();
+    expect([...registered]).toEqual([toolNames[1]]);
+    expect(unregisterTool).toHaveBeenCalledTimes(2);
+    expect(unregisterTool).not.toHaveBeenCalledWith(toolNames[1]);
+    expect(console.warn).toHaveBeenCalledTimes(1);
+
+    registered.clear();
+    loadWebMCP();
+    loadWebMCP();
+    await flushRegistration();
+    expect([...registered]).toEqual(toolNames);
+    expect(unregisterTool).toHaveBeenCalledTimes(5);
+    expect(console.warn).toHaveBeenCalledTimes(1);
+  });
+
   test('replaces a pending registration batch without duplicates or stale success logs', async () => {
     const registered = new Set();
     const completions = [];

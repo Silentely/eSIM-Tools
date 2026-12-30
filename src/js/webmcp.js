@@ -105,8 +105,23 @@
       }
       const controller = new AbortController();
       window.__esimToolsWebMcp = controller;
+      const usesLegacyCleanup = typeof registerContext.unregisterTool === 'function';
       // 单独将每个调用的同步异常转换为拒绝，确保 Promise.all 能处理整批结果。
-      Promise.all(tools.map(async tool => registerContext.registerTool(tool, { signal: controller.signal }))).then(() => {
+      const registrations = tools.map(async tool => {
+        if (!usesLegacyCleanup) {
+          return registerContext.registerTool(tool, { signal: controller.signal });
+        }
+        // 过渡版本的 registerTool 同步返回，仅清理本次成功注册的名称。
+        registerContext.registerTool(tool);
+        controller.signal.addEventListener('abort', () => {
+          try {
+            registerContext.unregisterTool(tool.name);
+          } catch (err) {
+            console.warn('[WebMCP] 注销失败:', err.message);
+          }
+        }, { once: true });
+      });
+      Promise.all(registrations).then(() => {
         if (!controller.signal.aborted) {
           console.log('[WebMCP] 工具注册成功');
         }
