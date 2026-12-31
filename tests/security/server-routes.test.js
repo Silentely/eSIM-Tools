@@ -1,9 +1,5 @@
 const http = require('http');
 
-jest.mock('cheerio', () => ({
-  load: () => ({})
-}));
-
 describe('Local server route coverage', () => {
   const originalEnv = process.env;
 
@@ -280,7 +276,16 @@ describe('Local server route coverage', () => {
     });
   });
 
-  it('parses POST JSON body and strips client keys while injecting internal key in wrapNetlifyFunction', (done) => {
+  it.each([
+    ['prefers meta over an earlier data attribute', '<div data-gg-member="45"></div><META name=member-id content="&#49;23">', '123'],
+    ['falls back to the first data attribute', '<meta name=member-id><meta name=member-id content=999><section data-gg-member=45><i data-gg-member=67></i></section>', '45'],
+    ['reads attributes inside a template', '<template><meta name=member-id content=89></template>', '89'],
+    ['falls back to the inline member ID', '<script>window.memberId = {"memberId": 678};</script>', '678'],
+    ['returns null when the page has no member ID', '<title>Giffgaff</title>', null]
+  ])('authenticates the Cookie verification request and %s', (_description, html, memberId, done) => {
+    jest.spyOn(require('axios'), 'get')
+      .mockResolvedValueOnce({ data: html })
+      .mockResolvedValueOnce({ data: {}, headers: {} });
     const app = require('../../server.js');
     const server = http.createServer(app);
 
@@ -303,17 +308,12 @@ describe('Local server route coverage', () => {
           'x-esim-key': 'attacker-internal-key'
         }
       }, (res) => {
-        // verify-cookie requires valid cookie format, but it will process the request
-        // because authentication passed (internal ACCESS_KEY injected, attacker key stripped)
-        expect([200, 400]).toContain(res.statusCode);
         let raw = '';
         res.on('data', chunk => { raw += chunk; });
         res.on('end', () => {
           try {
-            const json = JSON.parse(raw);
-            // Neither 401 nor 403 (Unauthorized / Forbidden) which would happen if key was missing
-            expect(res.statusCode).not.toBe(401);
-            expect(res.statusCode).not.toBe(403);
+            expect(res.statusCode).toBe(200);
+            expect(JSON.parse(raw)).toMatchObject({ success: true, valid: false, memberId });
             server.close(done);
           } catch (e) {
             server.close();

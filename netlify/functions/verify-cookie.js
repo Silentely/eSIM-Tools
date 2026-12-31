@@ -4,7 +4,7 @@
  */
 
 const axios = require('axios');
-const cheerio = require('cheerio');
+const { parse } = require('parse5');
 const { withAuth, validateInput, AuthError } = require('./_shared/middleware');
 
 const { isRateLimited } = require('./_shared/rate-limiter');
@@ -116,10 +116,8 @@ async function validateCookieAndGetToken(cookie) {
       timeout: 15000
     });
 
-    const $ = cheerio.load(response.data);
-
     // 尝试从页面中提取member ID
-    const memberId = extractMemberId($, response.data);
+    const memberId = extractMemberId(response.data);
 
     // 尝试从Cookie中提取或通过后续请求获取token
     const accessToken = await extractAccessToken(cookie);
@@ -141,12 +139,29 @@ async function validateCookieAndGetToken(cookie) {
 /**
  * 从页面中提取Member ID
  */
-function extractMemberId($, html) {
-  // 尝试多种方法提取member ID
-  const metaMemberId = $('meta[name="member-id"]').attr('content');
-  if (metaMemberId) return metaMemberId;
+function extractMemberId(html) {
+  const pending = [parse(html)];
+  let foundMeta = false;
+  let dataGgMember;
 
-  const dataGgMember = $('[data-gg-member]').attr('data-gg-member');
+  while (pending.length > 0) {
+    const node = pending.pop();
+    if (dataGgMember === undefined) {
+      dataGgMember = node.attrs?.find(attr => attr.name === 'data-gg-member')?.value;
+    }
+    if (!foundMeta && node.tagName === 'meta' &&
+        node.attrs.some(attr => attr.name === 'name' && attr.value === 'member-id')) {
+      foundMeta = true;
+      const content = node.attrs.find(attr => attr.name === 'content')?.value;
+      if (content) return content;
+    }
+
+    const children = node.content?.childNodes ?? node.childNodes ?? [];
+    for (let index = children.length - 1; index >= 0; index--) {
+      pending.push(children[index]);
+    }
+  }
+
   if (dataGgMember) return dataGgMember;
 
   const matchMemberId = html.match(/memberId["\s:]+(\d+)/i);

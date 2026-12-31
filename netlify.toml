@@ -11,8 +11,7 @@
   edge_functions = "netlify/edge-functions"
 
 [build.environment]
-# 固定 Node 版本，避免二进制依赖（如 sharp）在 Node 22 下编译耗时
-  NODE_VERSION = "20.12.2"
+  NODE_VERSION = "22.23.3"
 # 安装时减少无关输出与提示
   PNPM_FLAGS = "--reporter=append-only"
   

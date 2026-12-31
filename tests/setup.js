@@ -9,24 +9,6 @@ import '@testing-library/jest-dom';
 // 设置全局测试超时
 jest.setTimeout(10000);
 
-// 模拟 localStorage
-const localStorageMock = {
-  getItem: jest.fn(),
-  setItem: jest.fn(),
-  removeItem: jest.fn(),
-  clear: jest.fn(),
-};
-global.localStorage = localStorageMock;
-
-// 模拟 sessionStorage
-const sessionStorageMock = {
-  getItem: jest.fn(),
-  setItem: jest.fn(),
-  removeItem: jest.fn(),
-  clear: jest.fn(),
-};
-global.sessionStorage = sessionStorageMock;
-
 // 模拟 fetch API
 global.fetch = jest.fn();
 
@@ -41,11 +23,11 @@ const webcryptoMock = {
     digest: jest.fn(() => Promise.resolve(new ArrayBuffer(32)))
   }
 };
-global.crypto = webcryptoMock;
-globalThis.crypto = webcryptoMock;
-if (typeof window !== 'undefined') {
-  window.crypto = webcryptoMock;
-}
+Object.defineProperty(globalThis, 'crypto', {
+  configurable: true,
+  value: webcryptoMock,
+  writable: true
+});
 
 // 模拟 navigator.clipboard
 global.navigator.clipboard = {
@@ -92,8 +74,4 @@ if (typeof document.execCommand === 'undefined') {
 // 清理每个测试后的模拟
 afterEach(() => {
   jest.clearAllMocks();
-  localStorageMock.getItem.mockClear();
-  localStorageMock.setItem.mockClear();
-  localStorageMock.removeItem.mockClear();
-  localStorageMock.clear.mockClear();
 });

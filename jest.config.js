@@ -65,8 +65,15 @@ module.exports = {
 
   // 转换器配置
   transform: {
+    '/node_modules/(parse5|entities)/.+\\.js$': ['babel-jest', {
+      babelrc: false,
+      configFile: false,
+      presets: [[require.resolve('@babel/preset-env'), { targets: { node: 'current' }, modules: 'commonjs' }]]
+    }],
     '^.+\\.js$': 'babel-jest'
   },
+  // Jest 在 Node 20 和 22 下需要转换 parse5 的 ESM 模块。
+  transformIgnorePatterns: ['/node_modules/(?!(?:\\.pnpm|parse5|entities)/)'],
 
   // 设置文件
   setupFilesAfterEnv: ['<rootDir>/tests/setup.js'],
