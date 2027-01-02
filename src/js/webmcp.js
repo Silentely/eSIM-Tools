@@ -8,9 +8,9 @@
 (function initWebMCP() {
   // 旧版 Chrome 使用 unregisterTool，还不支持用 signal 撤销注册，保留其批量注册路径。
   const contexts = [document.modelContext, navigator.modelContext];
-  const registerContext = contexts.find(ctx => typeof ctx?.registerTool === 'function' &&
+  const registerContext = contexts.find(ctx => ctx && typeof ctx.registerTool === 'function' &&
     !(typeof ctx.unregisterTool === 'function' && typeof ctx.provideContext === 'function'));
-  const modelContext = registerContext || contexts.find(ctx => typeof ctx?.provideContext === 'function');
+  const modelContext = registerContext || contexts.find(ctx => ctx && typeof ctx.provideContext === 'function');
   if (!modelContext) {
     return;
   }

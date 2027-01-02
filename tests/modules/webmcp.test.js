@@ -1,3 +1,7 @@
+const fs = require('fs');
+const path = require('path');
+const babel = require('@babel/core');
+
 describe('WebMCP registration', () => {
   const toolNames = [
     'giffgaff-esim-manage',
@@ -145,5 +149,42 @@ describe('WebMCP registration', () => {
     expect(cleanup).toHaveBeenCalledTimes(1);
     expect(console.warn).toHaveBeenCalledTimes(1);
     expect(console.log).not.toHaveBeenCalled();
+  });
+
+  test('exits quietly when modelContext is missing or null', () => {
+    setContext(document, null);
+    setContext(navigator, undefined);
+
+    expect(() => loadWebMCP()).not.toThrow();
+    expect(window.__esimToolsWebMcp).toBeUndefined();
+    expect(console.log).not.toHaveBeenCalled();
+    expect(console.warn).not.toHaveBeenCalled();
+  });
+
+  test('does not use legacy-WebView-incompatible syntax like optional chaining', () => {
+    const source = fs.readFileSync(path.resolve(__dirname, '../../src/js/webmcp.js'), 'utf8');
+    const ast = babel.parseSync(source, { filename: 'webmcp.js', sourceType: 'script' });
+    const found = [];
+
+    babel.traverse(ast, {
+      OptionalMemberExpression() {
+        found.push('OptionalMemberExpression');
+      },
+      OptionalCallExpression() {
+        found.push('OptionalCallExpression');
+      },
+      LogicalExpression(nodePath) {
+        if (nodePath.node.operator === '??') {
+          found.push('NullishCoalescing');
+        }
+      },
+      CatchClause(nodePath) {
+        if (!nodePath.node.param) {
+          found.push('OptionalCatchBinding');
+        }
+      }
+    });
+
+    expect(found).toEqual([]);
   });
 });
